@@ -172,7 +172,7 @@
   }
 
   function getPrivacyHref() {
-    return /\/(calculator|cashflow-rechner)\//.test(window.location.pathname) ? '../datenschutz.html' : 'datenschutz.html';
+    return '/datenschutz.html';
   }
 
   function ensureCookieSettingsLinks() {
