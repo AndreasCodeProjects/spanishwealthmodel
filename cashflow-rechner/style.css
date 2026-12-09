@@ -981,6 +981,28 @@ body > .site-footer .footer-copy { justify-self: end; }
   font-weight: 600;
 }
 .fn:hover { color: var(--navy); }
+.spain-notes {
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+  padding: 0 1.6rem;
+}
+.spain-notes h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  color: var(--navy);
+  margin: 0 0 1rem;
+}
+.spain-notes p {
+  margin: 0;
+  color: var(--text-body);
+  line-height: 1.8;
+}
+.spain-notes p + p { margin-top: 0.9rem; }
+.spain-notes strong { color: var(--navy); font-weight: 500; }
+@media (max-width: 640px) {
+  .spain-notes { padding: 0 1.15rem; }
+}
 .cost-notes {
   max-width: 900px;
   margin: 1.75rem auto 0;
