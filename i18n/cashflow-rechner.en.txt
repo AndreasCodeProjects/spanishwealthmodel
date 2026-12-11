@@ -1,0 +1,232 @@
+# Cashflow-Rechner: englische Fassung
+#
+# Quelle ist immer die deutsche Seite cashflow-rechner/index.html.
+# Jeweils "de:" mit dem deutschen Text, wie er auf der Seite steht, und darunter
+# "en:" mit der Übersetzung. Zeilenumbrüche im deutschen HTML spielen keine Rolle.
+# Danach: python tools/build_en_rechner.py
+#
+# Texte, die das Skript während der Rechnung schreibt (Bewertung, Ergebnissätze),
+# stehen in cashflow-rechner/script.js in TEXT_DE und TEXT_EN.
+
+@slug: /en/rental-cash-flow-calculator/
+@title: Rental Cash Flow Calculator Spain: Rent, ITP, Mortgage
+@description: Check whether a rental flat in Spain pays for itself: with purchase costs (ITP), mortgage and rental income.
+@name: Rental cash flow calculator for Spain
+@feature: Free cash flow per month and year
+@feature: Return on equity with and without appreciation
+@feature: Property transfer tax (ITP) adjustable by region
+@feature: Annuity, interest and repayment in the first year
+@feature: Loan-to-value calculated automatically
+@feature: Maintenance reserve in percent or euros
+
+# Kopf der Seite
+de: Kostenloser Cashflow-Rechner
+en: Free cash flow calculator
+de: Cashflow-Rechner für Immobilien in Spanien
+en: Rental cash flow calculator for Spain
+de: Zum Durchsieben von Inseraten: Finanzierung einmal einstellen, danach genügen Kaufpreis und Miete. Bewusst konservativ gerechnet und ohne Steuern — als Vorauswahl, bevor du ernsthaft weitermachst.
+en: For screening listings: set your financing once, after that purchase price and rent are enough. Deliberately conservative and before tax — as a first selection before you go further.
+de: Basiert auf dem Cashflow-Modell aus Phase 3 des Buchs <strong>Das Spanische Vermögensmodell</strong>.
+en: Based on the cash flow model from phase 3 of my book <strong>Das Spanische Vermögensmodell</strong> (German). How to use it step by step: <a href="/en/guides/cash-flow-positive-property-spain/">Cash-flow positive property in Spain</a>.
+de: Vereinfachtes Modell für eine konservative Vorauswahl. Deine persönliche Steuer-, Finanzierungs- und Rechtslage gehört separat geprüft.
+en: A simplified model for a conservative first selection. Have your personal tax, financing and legal situation checked separately.
+de: Cashflow-Rechner für Immobilien
+en: Rental cash flow calculator
+
+# Eingaben
+de: Eingaben
+en: Inputs
+de: Auf Beispiel zurücksetzen
+en: Reset to example
+de: Zum Durchsieben von Inseraten: Stell deine Finanzierung einmal unter „Annahmen anpassen“ ein, danach genügen pro Objekt <strong>zwei Zahlen</strong>. Voreingestellt ist eine Wohnung in Valencia.
+en: For screening listings: set your financing once under “Adjust assumptions”, after that <strong>two numbers</strong> per property are enough. The example is a flat in Valencia.
+de: Das Objekt
+en: The property
+de: Kaufpreis (€)
+en: Purchase price (€)
+de: Was im Inserat steht. Nebenkosten und Renovierung kommen separat dazu.
+en: What the listing says. Purchase costs and renovation are added separately.
+de: Monatliche Miete (€)
+en: Monthly rent (€)
+de: Die Miete, für die du heute einen Vertrag bekämst — nicht die erhoffte.
+en: The rent you would get a contract for today — not the one you hope for.
+de: Beleihung durch die Bank (% vom Kaufpreis)
+en: Bank financing (% of purchase price)
+de: Die Zahl, die dir deine Bank nennt. Üblich sind bis zu 80&nbsp;%. Wie viel Eigenkapital du brauchst, ergibt sich daraus.
+en: The figure your bank gives you. Up to 80&nbsp;% is common. How much equity you need follows from it.
+de: Annahmen anpassen
+en: Adjust assumptions
+
+# Kaufnebenkosten
+de: Kaufnebenkosten
+en: Purchase costs
+de: Grunderwerbsteuer / ITP (%) <a class="fn" href="#cost-notes">*</a>
+en: Property transfer tax / ITP (%) <a class="fn" href="#cost-notes">*</a>
+de: Je autonomer Region verschieden. Comunidad Valenciana seit Juni 2026 9&nbsp;%, Madrid 6&nbsp;%.
+en: Differs by region. Valencia region 9&nbsp;% since June 2026, Madrid 6&nbsp;%.
+de: Weitere Kaufnebenkosten (%) <a class="fn" href="#cost-notes">**</a>
+en: Other purchase costs (%) <a class="fn" href="#cost-notes">**</a>
+de: Notar, Registro, Gestoría, Makler. Üblich sind 2 bis 6&nbsp;%.
+en: Notary, land registry, gestoría, estate agent. 2 to 6&nbsp;% is common.
+de: Renovierung vor der Vermietung (€)
+en: Renovation before letting (€)
+de: Was du nach dem Kauf hineinsteckst, bevor der erste Mieter einzieht. Zählt zur Investition und erhöht bei gleichem Eigenkapital die Darlehenssumme.
+en: What you put in after the purchase, before the first tenant moves in. Counts as part of the investment and, with the same equity, increases the loan amount.
+
+# Leerstand und laufende Kosten
+de: Leerstand und laufende Kosten
+en: Vacancy and running costs
+de: Erwarteter Leerstand (Monate/Jahr)
+en: Expected vacancy (months/year)
+de: Ein Monat pro Jahr ist eine faire Annahme.
+en: One month a year is a fair assumption.
+de: Instandhaltungsrücklage (% vom Kaufpreis)
+en: Maintenance reserve (% of purchase price)
+de: Eingabemodus Instandhaltungsrücklage
+en: Maintenance reserve input mode
+de: Rücklage angeben als
+en: Enter reserve as
+de: % vom Kaufpreis
+en: % of purchase price
+de: €/Jahr
+en: €/year
+de: Nicht umlagefähige Kosten (€/Jahr)
+en: Costs you cannot pass on (€/year)
+de: Gebäudeversicherung, Verwaltung, Gemeinschaftskosten und kleinere laufende Posten.
+en: Building insurance, management, community fees and smaller running items.
+
+# Finanzierung
+de: Finanzierung und Wertsteigerung
+en: Financing and appreciation
+de: Sollzins (% p.&nbsp;a.)
+en: Interest rate (% p.&nbsp;a.)
+de: Spanische Konditionen ansetzen, nicht deutsche. Fest verhandeln.
+en: Use Spanish terms, not those from your home country. Negotiate a fixed rate.
+de: Laufzeit (Jahre)
+en: Term (years)
+de: Länger heißt kleinere Rate und mehr Cashflow, aber weniger Tilgung. Die Eigenkapitalrendite im ersten Jahr bleibt deshalb gleich — über die Jahre zahlst du aber deutlich mehr Zinsen.
+en: Longer means a smaller payment and more cash flow, but less repayment. The return on equity in the first year therefore stays the same — but over the years you pay considerably more interest.
+de: Jährliche Wertsteigerung (%)
+en: Annual appreciation (%)
+de: Steht bewusst auf 0. Wertsteigerung ist eine Hoffnung, keine Einnahme.
+en: Deliberately set to 0. Appreciation is a hope, not income.
+
+# Ergebnis
+de: Ergebnis
+en: Result
+de: Die Kennzahlen aktualisieren sich live bei jeder Änderung.
+en: The figures update live with every change.
+de: Freier Cashflow
+en: Free cash flow
+de: pro Monat, nach allen Kosten und der kompletten Kreditrate
+en: per month, after all costs and the full mortgage payment
+de: Bewertung wird geladen
+en: Loading assessment
+de: Dafür brauchst du
+en: You need
+de: Eigenkapital: der Teil des Kaufpreises, den die Bank nicht finanziert, plus Nebenkosten und Renovierung.
+en: Equity: the part of the purchase price the bank does not finance, plus purchase costs and renovation.
+de: Was tatsächlich auf deinem Konto landet.
+en: What actually lands in your account.
+de: Vermögensaufbau durch Tilgung
+en: Wealth built through repayment
+de: Kein Geld auf dem Konto, aber Vermögen: Dein Mieter zahlt deinen Kredit ab.
+en: Not money in your account, but wealth: your tenant is paying off your loan.
+de: Gesamter Kapitalaufbau pro Jahr
+en: Total wealth built per year
+de: Freier Cashflow <strong>plus</strong> Tilgung — was dir dieses Objekt im Jahr tatsächlich einbringt, vor Steuern.
+en: Free cash flow <strong>plus</strong> repayment — what this property really brings you per year, before tax.
+de: Mit deiner Wertsteigerung wären es <strong id="resultEconomicEffectAppreciation"></strong>.
+en: With your appreciation it would be <strong id="resultEconomicEffectAppreciation"></strong>.
+de: Eigenkapitalrendite (ROE)
+en: Return on equity (ROE)
+de: Der Kapitalaufbau oben, geteilt durch dein Eigenkapital. <strong>Die entscheidende Zahl</strong> — damit vergleichst du zwei Objekte und misst dich am ETF.
+en: The wealth built above, divided by your equity. <strong>The number that matters</strong> — use it to compare two properties and to measure yourself against an ETF.
+de: ROE inkl. Wertsteigerung
+en: ROE incl. appreciation
+de: Beruht auf deiner Annahme zur Wertsteigerung, nicht auf Einnahmen.
+en: Based on your appreciation assumption, not on income.
+de: Bruttomietrendite
+en: Gross rental yield
+de: Jahresmiete geteilt durch Kaufpreis, ohne Nebenkosten und ohne Finanzierung. Der erste Blick aufs Inserat — mehr nicht.
+en: Annual rent divided by purchase price, without purchase costs and without financing. A first look at the listing — nothing more.
+de: Was, wenn der Zins steigt?
+en: What if interest rates rise?
+de: Deshalb: <strong>Finanziere fest.</strong> Bei einer variablen Hypothek ist der Zins von heute nur eine Momentaufnahme — die Wohnung bleibt, die Rate nicht.
+en: That is why: <strong>go for a fixed rate.</strong> With a variable mortgage, today's rate is only a snapshot — the flat stays, the payment does not.
+
+# Detaillierte Ergebnisse
+de: Detaillierte Ergebnisse
+en: Detailed results
+de: Investitionsübersicht
+en: Investment overview
+de: Grunderwerbsteuer (ITP)
+en: Property transfer tax (ITP)
+de: Kaufnebenkosten
+en: Other purchase costs
+de: Erwerbskosten gesamt <span class="inline-meta">— ITP plus Nebenkosten</span>
+en: Total purchase costs <span class="inline-meta">— ITP plus other costs</span>
+de: Renovierung
+en: Renovation
+de: Gesamtinvestition <span class="inline-meta">— Kaufpreis, Nebenkosten und Renovierung</span>
+en: Total investment <span class="inline-meta">— purchase price, purchase costs and renovation</span>
+de: Darlehenssumme
+en: Loan amount
+de: Beleihungsauslauf (LTV) <span class="inline-meta">— Anteil am Kaufpreis</span>
+en: Loan-to-value (LTV) <span class="inline-meta">— share of the purchase price</span>
+de: Miete und Kostenbasis
+en: Rent and costs
+de: Jahresmiete (nach Leerstand)
+en: Annual rent (after vacancy)
+de: Instandhaltungsrücklage
+en: Maintenance reserve
+de: Nicht umlagefähige Kosten
+en: Costs you cannot pass on
+de: Finanzierung
+en: Financing
+de: Jährlicher Kapitaldienst / Annuität
+en: Annual debt service / annuity
+de: Zinsanteil Jahr 1
+en: Interest in year 1
+de: Tilgungsanteil Jahr 1
+en: Repayment in year 1
+de: Zinsen über die gesamte Laufzeit <span class="inline-meta">— hier entscheidet die Laufzeit</span>
+en: Interest over the full term <span class="inline-meta">— this is where the term matters</span>
+de: Der Zinsanteil im ersten Jahr hängt nur an der Darlehenssumme, nicht an der Laufzeit. Deshalb ändert eine längere Laufzeit zwar deinen monatlichen Cashflow, nicht aber den Kapitalaufbau und die Eigenkapitalrendite: Was du an Rate sparst, sparst du an Tilgung. <br><br> Der Rechner zeigt das <strong>erste Jahr</strong>. Über die gesamte Laufzeit macht sie sehr wohl einen Unterschied — siehe die Zinsen über die gesamte Laufzeit darüber.
+en: The interest in the first year depends only on the loan amount, not on the term. So a longer term changes your monthly cash flow, but not the wealth built or the return on equity: what you save on the payment, you save on repayment. <br><br> The calculator shows the <strong>first year</strong>. Over the full term it does make a difference — see the interest over the full term above.
+
+# Was in Spanien anders ist
+de: Was beim Kauf in Spanien anders ist
+en: What is different when buying in Spain
+de: Grunderwerbsteuer nach Region.
+en: Transfer tax by region.
+de: Beim Kauf einer Bestandswohnung fällt in Spanien die Grunderwerbsteuer ITP an. Den Satz legt jede autonome Region selbst fest: In der Comunidad Valenciana sind es seit Juni 2026 9&nbsp;%, in Madrid 6&nbsp;%. Neubauten fallen nicht unter die ITP, dort zahlst du Mehrwertsteuer (IVA) und Beurkundungsteuer (AJD).
+en: When you buy a resale flat in Spain, you pay the property transfer tax ITP. Each region sets its own rate: in the Valencia region it has been 9&nbsp;% since June 2026, in Madrid 6&nbsp;%. New builds are not subject to ITP; there you pay VAT (IVA) and stamp duty (AJD).
+de: Nebenkosten zahlt keine Bank.
+en: No bank pays the purchase costs.
+de: Dazu kommen Notar, Grundbuch (Registro), Gestoría und gegebenenfalls ein Makler, typischerweise 2 bis 6&nbsp;% des Kaufpreises. Banken beleihen meist bis zu 80&nbsp;% des Kaufpreises. Nebenkosten und Renovierung kommen deshalb vollständig aus deinem Eigenkapital.
+en: On top come notary, land registry (Registro), gestoría and possibly an estate agent, typically 2 to 6&nbsp;% of the purchase price. Banks usually finance up to 80&nbsp;% of the purchase price. Purchase costs and renovation therefore come entirely from your equity.
+de: Variabel ist die Regel, fest die bessere Wahl.
+en: Variable is the rule, fixed is the better choice.
+de: Spanische Hypotheken laufen häufig variabel, über den Euríbor plus Aufschlag. Der Euríbor lag 2021 unter null und 2023 bei rund vier Prozent. Der Rechner setzt einen gleichbleibenden Zins an. Das Ergebnis hält deshalb nur bei einer festen Finanzierung.
+en: Spanish mortgages are often variable, Euríbor plus a margin. The Euríbor was below zero in 2021 and around four percent in 2023. The calculator assumes a constant interest rate. So the result only holds with fixed-rate financing.
+de: Die Grunderwerbsteuer (ITP)
+en: The property transfer tax (ITP)
+de: legt jede autonome Region selbst fest — der Satz hängt also davon ab, wo du kaufst. Neubauten fallen gar nicht unter die ITP, sondern werden mit Mehrwertsteuer (IVA) und Beurkundungsteuer (AJD) belegt. Prüf den aktuellen Satz für deine Region und trag ihn hier ein.
+en: is set by each region — so the rate depends on where you buy. New builds are not subject to ITP at all, but to VAT (IVA) and stamp duty (AJD). Check the current rate for your region and enter it here.
+de: Die Kaufnebenkosten
+en: The other purchase costs
+de: umfassen Notar, Grundbuch (Registro), Gestoría, Rechtsberatung und eine gegebenenfalls vom Käufer zu zahlende Maklerprovision. Je nach Objekt und Ablauf liegen sie typischerweise zwischen 2&nbsp;% und 6&nbsp;% des Kaufpreises.
+en: include notary, land registry (Registro), gestoría, legal advice and any estate agent's commission paid by the buyer. Depending on the property and the process, they are typically between 2&nbsp;% and 6&nbsp;% of the purchase price.
+
+# Schluss
+de: Passt dazu
+en: Related
+de: <a href="../beckham-law-rechner/">Beckham-Law-Rechner: was das Ende des Sonderregimes kostet</a> &nbsp;&middot;&nbsp; <a href="../rechner/">Alle Rechner</a>
+en: <a href="/en/beckham-law-calculator/">Beckham Law calculator: what the end of the special regime costs</a> &nbsp;&middot;&nbsp; <a href="/en/guides/cash-flow-positive-property-spain/">Cash-flow positive property guide</a> &nbsp;&middot;&nbsp; <a href="/en/#guides">All guides</a>
+de: Feedback oder technische Hinweise zum Rechner?
+en: Feedback or technical notes on the calculator?
+de: <a href="../kontakt.html">Kontaktseite öffnen</a>
+en: <a href="/en/#contact">Get in touch</a>
+de: Ergebnis ansehen →
+en: See result →

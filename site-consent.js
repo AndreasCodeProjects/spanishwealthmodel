@@ -182,9 +182,13 @@
       const link = document.createElement('a');
       link.href = '#cookie-einstellungen';
       link.dataset.cookieSettings = '';
-      link.textContent = 'Cookie-Einstellungen';
+      link.textContent = isEnglish() ? 'Cookie settings' : 'Cookie-Einstellungen';
       footerLinks.appendChild(link);
     });
+  }
+
+  function isEnglish() {
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en');
   }
 
   function ensureConsentStyles() {
@@ -261,9 +265,16 @@
     banner.className = 'swm-consent-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-live', 'polite');
-    banner.setAttribute('aria-label', 'Cookie-Einstellungen');
+    banner.setAttribute('aria-label', isEnglish() ? 'Cookie settings' : 'Cookie-Einstellungen');
     banner.hidden = true;
-    banner.innerHTML = `
+    banner.innerHTML = isEnglish() ? `
+      <p class="swm-consent-text">We use Google Analytics to understand how this website is used. We measure page views, calculator usage and clicks on order links to external retailers. No calculator inputs or personal content are recorded.</p>
+      <div class="swm-consent-actions">
+        <button class="swm-consent-button is-primary" type="button" data-consent-choice="granted">Accept</button>
+        <button class="swm-consent-button is-secondary" type="button" data-consent-choice="denied">Decline</button>
+        <a class="swm-consent-link" href="${getPrivacyHref()}">Privacy policy (German)</a>
+      </div>
+    ` : `
       <p class="swm-consent-text">Wir nutzen Google Analytics, um zu verstehen, wie diese Webseite genutzt wird. Dabei messen wir Seitenaufrufe, Calculator-Nutzung und Klicks auf Bestelllinks zu externen Haendlern. Es werden keine Calculator-Eingaben oder persoenlichen Inhalte erfasst.</p>
       <div class="swm-consent-actions">
         <button class="swm-consent-button is-primary" type="button" data-consent-choice="granted">Akzeptieren</button>

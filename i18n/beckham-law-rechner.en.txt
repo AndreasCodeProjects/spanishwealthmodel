@@ -1,0 +1,193 @@
+# Beckham-Law-Rechner: englische Fassung
+#
+# Quelle ist immer die deutsche Seite beckham-law-rechner/index.html.
+# Jeweils "de:" mit dem deutschen Text, wie er auf der Seite steht, und darunter
+# "en:" mit der Übersetzung. Zeilenumbrüche im deutschen HTML spielen keine Rolle.
+# Danach: python tools/build_en_rechner.py
+#
+# Texte, die das Skript während der Rechnung schreibt (Ergebnissätze), stehen
+# in beckham-law-rechner/script.js im Block TEXT, ebenfalls Deutsch und Englisch.
+
+@slug: /en/beckham-law-calculator/
+@title: Beckham Law Calculator Spain: What the End Costs You
+@description: Spain's Beckham Law: what does the end of the special regime cost you, and from how many rental flats is it offset?
+@name: Beckham Law calculator
+@feature: Tax under the Beckham Law compared with normal Spanish income tax (IRPF)
+@feature: National and regional tax tables
+@feature: Depreciation under Art. 23.1.b) LIRPF, three ways to determine it
+@feature: Break-even: number of flats needed to offset the difference
+@feature: Social security derived from the gross salary
+
+# Kopf der Seite
+de: Kostenloser Beckham-Rechner
+en: Free Beckham Law calculator
+de: Was kostet dich das Ende der Beckham Law?
+en: What does the end of the Beckham Law cost you?
+de: Das Sonderregime läuft nach sechs Jahren aus. Dieser Rechner zeigt, wie viel Steuer danach mehr anfällt — und ab wie vielen vermieteten Wohnungen die Abzüge des normalen Regimes den Wegfall ausgleichen.
+en: The special regime ends after six years. This calculator shows how much more tax you pay afterwards — and from how many rented flats the deductions of the normal regime make up for it.
+de: Basiert auf den Phasen 1 und 4 des Buchs <strong>Das Spanische Vermögensmodell</strong>. Was die Beckham Law ist und wer sie nutzen kann: <a href="/blog/beckham-law-spanien/">Beckham Law in Spanien erklärt</a>.
+en: Based on phases 1 and 4 of my book <strong>Das Spanische Vermögensmodell</strong> (German). What the Beckham Law is and who can use it: <a href="/en/guides/beckham-law-spain/">Beckham Law in Spain explained</a>.
+de: Vereinfachtes Planungsmodell zur Orientierung, keine Steuerberechnung und keine Steuerberatung. Deine persönliche Lage gehört von einem <em>asesor fiscal</em> geprüft.
+en: A simplified planning model for orientation, not a tax calculation and not tax advice. Have your personal situation checked by an <em>asesor fiscal</em>.
+de: Beckham-Rechner
+en: Beckham Law calculator
+
+# Eingaben
+de: Eingaben
+en: Inputs
+de: Auf Beispiel zurücksetzen
+en: Reset to example
+de: Drei Zahlen genügen für ein erstes Bild. Alles Weitere ist vorbelegt und steht unter „Annahmen anpassen“.
+en: Three numbers are enough for a first picture. Everything else is pre-filled and can be found under “Adjust assumptions”.
+de: Deine Lage
+en: Your situation
+de: Bruttogehalt (€ / Jahr)
+en: Gross salary (€ / year)
+de: Dein Arbeitseinkommen aus spanischer Quelle.
+en: Your employment income from a Spanish source.
+de: Steuerliche Region
+en: Tax region
+de: Weitere Regionen folgen. Die autonome Steuertabelle unterscheidet sich erheblich.
+en: More regions will follow. The regional tax tables differ considerably.
+de: Vermietete Wohnungen
+en: Rented flats
+de: Wie viele du heute langfristig vermietest. 0 ist zulässig.
+en: How many you rent out long term today. 0 is allowed.
+de: Jahresbruttomiete je Wohnung (€)
+en: Annual gross rent per flat (€)
+de: Durchschnitt über dein Portfolio, vor Kosten.
+en: Average across your portfolio, before costs.
+de: Annahmen anpassen
+en: Adjust assumptions
+
+# Je Wohnung
+de: Je Wohnung
+en: Per flat
+de: Laufende Kosten (€ / Jahr)
+en: Running costs (€ / year)
+de: Comunidad, IBI, Versicherung, Verwaltung, Instandhaltung.
+en: Community fees, IBI property tax, insurance, management, maintenance.
+de: Darlehenszinsen (€ / Jahr)
+en: Mortgage interest (€ / year)
+de: Nur Zinsen. Die Tilgung ist nicht absetzbar.
+en: Interest only. Repayment is not deductible.
+de: Kaufpreis je Wohnung (€)
+en: Purchase price per flat (€)
+de: Durchschnitt über dein Portfolio.
+en: Average across your portfolio.
+de: Erwerbsnebenkosten je Wohnung (€)
+en: Purchase costs per flat (€)
+de: ITP, Notar, Registro, Gestoría. Sie zählen zu den Anschaffungskosten und damit zur Abschreibungsbasis. In der Comunitat Valenciana rund 11&nbsp;% des Kaufpreises.
+en: ITP transfer tax, notary, land registry, gestoría. They count towards the acquisition cost and therefore the depreciation basis. In the Valencia region around 11&nbsp;% of the purchase price.
+de: Eingabeart Abschreibung
+en: Depreciation input method
+de: Abschreibung ermitteln
+en: Determine depreciation
+de: Anteil schätzen
+en: Estimate share
+de: aus IBI-Bescheid
+en: from IBI notice
+de: Betrag eintragen
+en: Enter amount
+de: Gebäudeanteil an den Anschaffungskosten (%)
+en: Building share of the acquisition cost (%)
+de: Abgeschrieben wird nur das Gebäude (<em>valor de construcción</em>), nie der Grund und Boden. In städtischen Lagen liegt der Anteil häufig zwischen 50 und 65&nbsp;%; 60&nbsp;% ist eine grobe Richtlinie. <strong>Schau besser auf deinem IBI-Bescheid nach.</strong>
+en: Only the building is depreciated (<em>valor de construcción</em>), never the land. In urban locations the share is often between 50 and 65&nbsp;%; 60&nbsp;% is a rough guideline. <strong>Better check your IBI property tax notice.</strong>
+de: Abschreibung je Wohnung (€ / Jahr)
+en: Depreciation per flat (€ / year)
+de: Wenn du deinen Wert kennst, etwa aus der letzten Erklärung oder von deinem <em>asesor</em>: hier direkt eintragen. Der Rechner übernimmt ihn ungeprüft.
+en: If you know your value, for example from your last tax return or from your <em>asesor</em>: enter it here. The calculator uses it without checking.
+de: Gebäudeanteil des Katasterwerts.
+en: Building part of the cadastral value.
+de: Valor catastral gesamt (€)
+en: Valor catastral total (€)
+de: Summe aus Grundstück und Gebäude.
+en: Sum of land and building.
+de: <strong>Warum das Verhältnis und nicht der Betrag?</strong> Weil der Kaufvertrag den Bodenanteil nicht ausweist. Die Agencia Tributaria schreibt dafür das <em>prorrateo</em> vor: Der Kaufpreis wird im Verhältnis der Katasterwerte von Boden und Gebäude aufgeteilt. Den Katasterwert des Bodens einfach vom Kaufpreis abzuziehen wäre falsch — er liegt auf einer ganz anderen Größenordnung.
+en: <strong>Why the ratio and not the amount?</strong> Because the purchase contract does not state the land share. For this, the Agencia Tributaria prescribes the <em>prorrateo</em>: the purchase price is split in the ratio of the cadastral values of land and building. Simply deducting the cadastral value of the land from the purchase price would be wrong — it is on a completely different scale.
+de: Daraus ergibt sich die Abschreibung
+en: Resulting depreciation
+de: 3&nbsp;% jährlich. Die Abschreibung senkt heute die Steuer und wird beim Verkauf nachversteuert.
+en: 3&nbsp;% a year. Depreciation lowers your tax today and is taxed again when you sell.
+de: Abschlag Langzeitvermietung (%)
+en: Long-term rental reduction (%)
+de: Begünstigung für Wohnraumvermietung im normalen IRPF. Grundsatz 50&nbsp;%, in bestimmten Fällen mehr. Unter Beckham gibt es sie nicht.
+en: Tax relief for residential letting under normal IRPF. 50&nbsp;% as a rule, more in certain cases. It does not exist under Beckham.
+
+# Abzüge im normalen Regime
+de: Abzüge im normalen Regime
+en: Deductions in the normal regime
+de: Diese drei Positionen gelten <strong>nur ohne Beckham</strong>. Unter dem Sonderregime ist keine davon abziehbar — das ist der eigentliche Grund, warum Beckham bei niedrigen Gehältern ungünstig sein kann.
+en: These three items apply <strong>only without Beckham</strong>. Under the special regime none of them is deductible — that is the real reason why Beckham can be unfavourable at low salaries.
+de: Sozialversicherung: Beitragssatz (%)
+en: Social security: contribution rate (%)
+de: Arbeitnehmeranteil 2026: 4,70&nbsp;% Contingencias comunes, 1,55&nbsp;% Desempleo, 0,15&nbsp;% MEI, 0,10&nbsp;% Formación.
+en: Employee share 2026: 4.70&nbsp;% Contingencias comunes, 1.55&nbsp;% Desempleo, 0.15&nbsp;% MEI, 0.10&nbsp;% Formación.
+de: Beitragsbemessungsgrenze (€ / Jahr)
+en: Contribution ceiling (€ / year)
+de: 2026: 5.101,20&nbsp;€ im Monat. Oberhalb davon steigt der Beitrag nicht weiter.
+en: 2026: €5,101.20 a month. Above that, the contribution does not rise further.
+de: Werbungskostenpauschale (€ / Jahr)
+en: Flat-rate employment expenses (€ / year)
+de: Grundfreibetrag, wirkt als Abzug von der Steuerschuld. Erhöht sich mit Alter und Kindern.
+en: Personal allowance, works as a deduction from the tax due. Rises with age and children.
+
+# Ergebnis
+de: Ergebnis
+en: Result
+de: Aktualisiert sich live bei jeder Änderung.
+en: Updates live with every change.
+de: Ausgleich erreicht bei
+en: Break-even reached at
+de: Jährlich
+en: Per year
+de: Mit Beckham
+en: With Beckham
+de: Ohne Beckham
+en: Without Beckham
+de: Bruttogehalt
+en: Gross salary
+de: Bruttomieteinnahmen
+en: Gross rental income
+de: Einkommensteuer
+en: Income tax
+de: Sozialversicherung
+en: Social security
+de: Verfügbares Netto
+en: Net available
+de: Unterschied: <strong id="diffYear"></strong> &nbsp;·&nbsp; <strong id="diffMonth"></strong>
+en: Difference: <strong id="diffYear"></strong> &nbsp;·&nbsp; <strong id="diffMonth"></strong>
+de: Verlauf nach Anzahl der Wohnungen
+en: Development by number of flats
+de: Steuer mit
+en: Tax with
+de: Steuer ohne
+en: Tax without
+de: Netto-Differenz
+en: Net difference
+de: Die Schritte werden kleiner, je mehr Wohnungen dazukommen: Jede erhöht die Bemessungsgrundlage und damit den Grenzsteuersatz im normalen Regime. Deshalb wird der Ausgleichspunkt durchgerechnet und nicht geteilt.
+en: The steps get smaller the more flats you add: each one raises the tax base and with it the marginal tax rate in the normal regime. That is why the break-even point is calculated step by step, not divided.
+
+# Quellen
+de: Woher die Steuersätze stammen.
+en: Where the tax rates come from.
+de: Sonderregime: Art. 93.2.e) Ley IRPF — 24&nbsp;% bis 600.000&nbsp;€, darüber 47&nbsp;%, nach Darstellung der Agencia Tributaria. Staatliche Tabelle: Art. 63.1.1 Ley IRPF, 9,5 bis 24,5&nbsp;%. Autonome Tabelle der Comunitat Valenciana: Llei 5/2026, gültig für Veranlagungen ab dem 1. Januar 2026, 8,8 bis 29,35&nbsp;%.
+en: Special regime: Art. 93.2.e) Ley IRPF — 24&nbsp;% up to €600,000, 47&nbsp;% above that, as set out by the Agencia Tributaria. National table: Art. 63.1.1 Ley IRPF, 9.5 to 24.5&nbsp;%. Regional table of the Comunitat Valenciana: Llei 5/2026, valid for tax years from 1 January 2026, 8.8 to 29.35&nbsp;%.
+de: Was das Modell vereinfacht.
+en: What the model simplifies.
+de: Es rechnet mit einem Durchschnittsobjekt statt mit einzelnen Wohnungen, berücksichtigt keine regionalen Abzüge, keine Familienverhältnisse und keine Einkünfte aus Kapital.
+en: It calculates with an average property instead of individual flats, and does not take into account regional deductions, family circumstances or investment income.
+de: Abschreibung.
+en: Depreciation.
+de: Art. 23.1.b) Ley IRPF und Art. 14 Reglamento: 3&nbsp;% auf den höheren Wert aus Anschaffungskosten und Katasterwert, jeweils ohne Grund und Boden. Zu den Anschaffungskosten zählt auch, was der Erwerb gekostet hat — Steuer, Notar, Registro. Ist der Bodenanteil im Kaufvertrag nicht ausgewiesen, teilt die Agencia Tributaria die Anschaffungskosten im Verhältnis der Katasterwerte auf (<em>prorrateando el coste de adquisición satisfecho entre los valores catastrales del suelo y de la construcción</em>). Steht eine Wohnung zeitweise leer, ist die Abschreibung nur anteilig für die vermieteten Tage ansetzbar — das bildet dieses Modell nicht ab. Dividenden, Zinsen und Veräußerungsgewinne werden unter Beckham nach einer eigenen Tabelle besteuert und sind hier nicht enthalten. Steuersätze ändern sich jährlich.
+en: Art. 23.1.b) Ley IRPF and Art. 14 Reglamento: 3&nbsp;% on the higher of acquisition cost and cadastral value, in both cases excluding land. The acquisition cost includes what the purchase itself cost — tax, notary, land registry. If the purchase contract does not state the land share, the Agencia Tributaria splits the acquisition cost in the ratio of the cadastral values (<em>prorrateando el coste de adquisición satisfecho entre los valores catastrales del suelo y de la construcción</em>). If a flat is empty for part of the year, depreciation can only be claimed for the days it was rented — this model does not reflect that. Dividends, interest and capital gains are taxed under Beckham according to a separate table and are not included here. Tax rates change every year.
+
+# Schluss
+de: Passt dazu
+en: Related
+de: <a href="../cashflow-rechner/">Cashflow-Rechner: trägt sich eine einzelne Wohnung?</a> &nbsp;&middot;&nbsp; <a href="../rechner/">Alle Rechner</a>
+en: <a href="/en/rental-cash-flow-calculator/">Cash flow calculator: does a single flat pay for itself?</a> &nbsp;&middot;&nbsp; <a href="/en/guides/beckham-law-spain/">Beckham Law guide</a> &nbsp;&middot;&nbsp; <a href="/en/#guides">All guides</a>
+de: Feedback oder technische Hinweise zum Rechner?
+en: Feedback or technical notes on the calculator?
+de: <a href="../kontakt.html">Kontaktseite öffnen</a>
+en: <a href="/en/#contact">Get in touch</a>
