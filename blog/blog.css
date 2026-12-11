@@ -266,3 +266,33 @@ footer {
   .btn-nav { border-radius: 0; padding: 0.95rem 1rem; }
   .art-cta { padding: 1.6rem 1.3rem; }
 }
+
+/* Menü: bricht nie in eine zweite Zeile um. Passt es nicht in eine Zeile,
+   erscheint das Hamburger-Menü. Gilt gleich für Startseite, Blog und Rechner. */
+.nav-links { flex-wrap: nowrap; }
+.nav-links a { white-space: nowrap; }
+.nav-brand { white-space: normal; line-height: 1.25; }
+@media (max-width: 1400px) {
+  .nav-links { gap: 1.4rem; }
+}
+@media (max-width: 1080px) {
+  body > nav { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+  .nav-brand { font-size: 0.98rem; padding-right: 0.5rem; }
+  .nav-toggle { display: inline-flex; }
+  .nav-links {
+    position: absolute; left: 5vw; right: 5vw; top: calc(100% + 1px);
+    display: grid; grid-template-columns: 1fr; justify-content: stretch; gap: 0;
+    background: rgba(248,243,236,0.98); border: 1px solid var(--border); border-top: 0;
+    border-radius: 0 0 var(--r-lg) var(--r-lg); box-shadow: 0 18px 42px rgba(20,38,57,0.14);
+    overflow: hidden; transform-origin: top; transform: scaleY(0.98);
+    opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  }
+  .nav-links a { display: block; padding: 0.95rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.74rem; letter-spacing: 0.08em; }
+  .nav-links a:last-child { border-bottom: 0; }
+  body > nav.is-open .nav-links { transform: scaleY(1); opacity: 1; pointer-events: auto; visibility: visible; }
+  .btn-nav { border-radius: 0; padding: 0.95rem 1rem; }
+}
+@media (min-width: 681px) and (max-width: 1080px) {
+  .nav-links { left: auto; width: min(340px, 90vw); }
+}
