@@ -110,6 +110,8 @@ body > nav.is-open .nav-toggle-lines::after  { transform: rotate(-45deg); }
 .art-body a:hover { border-color: var(--gold); }
 .art-body strong { color: var(--navy); font-weight: 500; }
 
+.art-meta a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(184,148,58,0.35); }
+.art-meta a:hover { border-bottom-color: var(--gold); }
 .art-list { margin: 0 0 1.4rem 0; padding-left: 1.3rem; }
 .art-list li { margin-bottom: 0.7rem; line-height: 1.8; color: #4E443A; }
 .art-list li::marker { color: var(--gold); }
