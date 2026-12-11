@@ -29,6 +29,7 @@ NAV_EN = """<a class="brand" href="/en/">Spanish <span>Wealth Model</span></a>
         <a href="/en/#guides">Guides</a>
         <a href="/en/#tools">Calculators</a>
         <a href="/en/#about">About</a>
+        <a href="/en/#contact">Contact</a>
         <a href="{de_url}" hreflang="de" lang="de" class="btn-nav">Deutsch</a>
       </nav>"""
 
