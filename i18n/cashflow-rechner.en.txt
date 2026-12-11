@@ -10,7 +10,7 @@
 
 @slug: /en/rental-cash-flow-calculator/
 @title: Rental Cash Flow Calculator Spain: Rent, ITP, Mortgage
-@description: Check whether a rental flat in Spain pays for itself: with purchase costs (ITP), mortgage and rental income. Free, no sign-up.
+@description: Check whether a rental flat in Spain pays for itself: with purchase costs (ITP), mortgage and rental income.
 @name: Rental cash flow calculator for Spain
 @feature: Free cash flow per month and year
 @feature: Return on equity with and without appreciation

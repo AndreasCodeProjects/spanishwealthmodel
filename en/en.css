@@ -8,6 +8,8 @@
 .en-hero h1 em { font-style: italic; color: var(--gold); }
 .en-lead { font-size: 1.05rem; color: #4E443A; line-height: 1.8; max-width: 640px; }
 .en-lead + .en-lead { margin-top: 0.9rem; }
+.en-lead a { color: var(--gold); border-bottom: 1px solid var(--border-gold); }
+.en-lead a:hover { border-color: var(--gold); }
 .en-hero-photo {
   width: 168px; height: 168px; border-radius: 50%; object-fit: cover;
   border: 1px solid var(--border-gold); background: var(--cream-deep);

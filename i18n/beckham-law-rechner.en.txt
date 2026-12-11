@@ -10,7 +10,7 @@
 
 @slug: /en/beckham-law-calculator/
 @title: Beckham Law Calculator Spain: What the End Costs You
-@description: Spain's Beckham Law: what does the end of the special regime cost you, and from how many rental flats is it offset? Free, no sign-up.
+@description: Spain's Beckham Law: what does the end of the special regime cost you, and from how many rental flats is it offset?
 @name: Beckham Law calculator
 @feature: Tax under the Beckham Law compared with normal Spanish income tax (IRPF)
 @feature: National and regional tax tables
