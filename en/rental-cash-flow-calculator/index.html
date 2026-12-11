@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light">
+  <title>Rental Cash Flow Calculator Spain: Rent, ITP, Mortgage</title>
+  <meta name="description" content="Check whether a rental flat in Spain pays for itself: with purchase costs (ITP), mortgage and rental income. Free, no sign-up.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://spanishwealthmodel.com/en/rental-cash-flow-calculator/">
+  <link rel="alternate" hreflang="de" href="https://spanishwealthmodel.com/cashflow-rechner/">
+  <link rel="alternate" hreflang="en" href="https://spanishwealthmodel.com/en/rental-cash-flow-calculator/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Spanish Wealth Model">
+  <meta property="og:title" content="Rental Cash Flow Calculator Spain: Rent, ITP, Mortgage">
+  <meta property="og:description" content="Check whether a rental flat in Spain pays for itself: with purchase costs (ITP), mortgage and rental income. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spanishwealthmodel.com/en/rental-cash-flow-calculator/">
+  <meta property="og:image" content="https://spanishwealthmodel.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Spanish Wealth Model">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rental Cash Flow Calculator Spain: Rent, ITP, Mortgage">
+  <meta name="twitter:description" content="Check whether a rental flat in Spain pays for itself: with purchase costs (ITP), mortgage and rental income. Free, no sign-up.">
+  <meta name="twitter:image" content="https://spanishwealthmodel.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://spanishwealthmodel.com/en/rental-cash-flow-calculator/#app",
+      "name": "Rental cash flow calculator for Spain",
+      "url": "https://spanishwealthmodel.com/en/rental-cash-flow-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Browser",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "description": "Check whether a rental flat in Spain pays for itself: with purchase costs (ITP), mortgage and rental income. Free, no sign-up.",
+      "featureList": [
+        "Free cash flow per month and year",
+        "Return on equity with and without appreciation",
+        "Property transfer tax (ITP) adjustable by region",
+        "Annuity, interest and repayment in the first year",
+        "Loan-to-value calculated automatically",
+        "Maintenance reserve in percent or euros"
+      ],
+      "author": {
+        "@id": "https://spanishwealthmodel.com/#author"
+      },
+      "isPartOf": {
+        "@id": "https://spanishwealthmodel.com/#website"
+      },
+      "translationOfWork": {
+        "@id": "https://spanishwealthmodel.com/cashflow-rechner/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://spanishwealthmodel.com/en/rental-cash-flow-calculator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://spanishwealthmodel.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Rental cash flow calculator for Spain",
+          "item": "https://spanishwealthmodel.com/en/rental-cash-flow-calculator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/cashflow-rechner/style.css?v=20261209a" />
+  <script src="/site-consent.js?v=20261211" defer></script>
+  <script src="/nav-menu.js?v=20261014" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/en/">Spanish <span>Wealth Model</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="nav-toggle-lines" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="/en/#guides">Guides</a>
+        <a href="/en/#tools">Calculators</a>
+        <a href="/en/#about">About</a>
+        <a href="/cashflow-rechner/" hreflang="de" lang="de" class="btn-nav">Deutsch</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+
+    <header class="hero">
+      <p class="eyebrow">Free cash flow calculator</p>
+      <h1>Rental cash flow calculator for Spain</h1>
+      <p class="subtitle">
+        For screening listings: set your financing once, after that purchase price and rent are enough. Deliberately conservative and before tax — as a first selection before you go further.
+      </p>
+      <p class="book-reference">
+        Based on the cash flow model from phase 3 of my book <strong>Das Spanische Vermögensmodell</strong> (German). How to use it step by step: <a href="/en/guides/cash-flow-positive-property-spain/">Cash-flow positive property in Spain</a>.
+      </p>
+    </header>
+
+    <p class="tool-note">
+      A simplified model for a conservative first selection. Have your personal tax, financing and legal situation checked separately.
+    </p>
+
+    <main class="app-grid" aria-label="Rental cash flow calculator">
+      <section class="panel panel-inputs">
+        <div class="panel-header">
+          <h2>Inputs</h2>
+          <button id="resetButton" class="reset-button" type="button">Reset to example</button>
+        </div>
+
+        <div class="inline-note">
+          For screening listings: set your financing once under “Adjust assumptions”, after that <strong>two numbers</strong> per property are enough. The example is a flat in Valencia.
+        </div>
+
+        <section class="input-section">
+          <h3>The property</h3>
+          <div class="field-grid">
+            <label class="field">
+              <span>Purchase price (€)</span>
+              <input id="purchasePrice" type="number" min="0" step="1000" />
+              <small>What the listing says. Purchase costs and renovation are added separately.</small>
+            </label>
+            <label class="field">
+              <span>Monthly rent (€)</span>
+              <input id="monthlyRent" type="number" min="0" step="50" />
+              <small>The rent you would get a contract for today — not the one you hope for.</small>
+            </label>
+            <label class="field field-wide">
+              <span>Bank financing (% of purchase price)</span>
+              <input id="ltvPercent" type="number" min="0" max="100" step="1" />
+              <small>The figure your bank gives you. Up to 80&nbsp;% is common. How much equity you need follows from it.</small>
+            </label>
+          </div>
+          <div id="equityHint" class="status-hint" aria-live="polite"></div>
+        </section>
+
+        <details class="assumptions">
+          <summary>
+            <span class="assumptions-title">Adjust assumptions</span>
+            <span class="assumptions-summary" id="assumptionSummary"></span>
+          </summary>
+          <div class="assumptions-body">
+
+            <section class="input-section">
+              <h3>Purchase costs</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Property transfer tax / ITP (%) <a class="fn" href="#cost-notes">*</a></span>
+                  <input id="itpPercent" type="number" min="0" step="0.1" />
+                  <small>Differs by region. Valencia region 9&nbsp;% since June 2026, Madrid 6&nbsp;%.</small>
+                </label>
+                <label class="field">
+                  <span>Other purchase costs (%) <a class="fn" href="#cost-notes">**</a></span>
+                  <input id="ancillaryPercent" type="number" min="0" step="0.1" />
+                  <small>Notary, land registry, gestoría, estate agent. 2 to 6&nbsp;% is common.</small>
+                </label>
+                <label class="field field-wide">
+                  <span>Renovation before letting (€)</span>
+                  <input id="renovation" type="number" min="0" step="500" />
+                  <small>What you put in after the purchase, before the first tenant moves in. Counts as part of the investment and, with the same equity, increases the loan amount.</small>
+                </label>
+              </div>
+            </section>
+
+            <section class="input-section">
+              <h3>Vacancy and running costs</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Expected vacancy (months/year)</span>
+                  <input id="vacancyMonths" type="number" min="0" max="12" step="1" />
+                  <small>One month a year is a fair assumption.</small>
+                </label>
+                <label class="field">
+                  <span id="maintenanceLabel">Maintenance reserve (% of purchase price)</span>
+                  <input id="maintenanceValue" type="number" min="0" step="0.1" />
+                </label>
+              </div>
+              <div class="toggle-row" role="group" aria-label="Maintenance reserve input mode">
+                <span class="toggle-label">Enter reserve as</span>
+                <div class="toggle-group">
+                  <button class="toggle-button is-active" type="button" data-maintenance-mode="percent">% of purchase price</button>
+                  <button class="toggle-button" type="button" data-maintenance-mode="annual">€/year</button>
+                </div>
+              </div>
+              <div class="field-grid">
+                <label class="field field-wide">
+                  <span>Costs you cannot pass on (€/year)</span>
+                  <input id="otherCosts" type="number" min="0" step="50" />
+                  <small>
+                    Building insurance, management, community fees and smaller running items.
+                  </small>
+                </label>
+              </div>
+            </section>
+
+            <section class="input-section">
+              <h3>Financing and appreciation</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Interest rate (% p.&nbsp;a.)</span>
+                  <input id="interestRate" type="number" min="0" step="0.1" />
+                  <small>Use Spanish terms, not those from your home country. Negotiate a fixed rate.</small>
+                </label>
+                <label class="field">
+                  <span>Term (years)</span>
+                  <input id="loanTerm" type="number" min="1" step="1" />
+                  <small>Longer means a smaller payment and more cash flow, but less repayment. The return on equity in the first year therefore stays the same — but over the years you pay considerably more interest.</small>
+                </label>
+                <label class="field">
+                  <span>Annual appreciation (%)</span>
+                  <input id="appreciationRate" type="number" min="0" step="0.1" />
+                  <small>Deliberately set to 0. Appreciation is a hope, not income.</small>
+                </label>
+              </div>
+            </section>
+
+          </div>
+        </details>
+      </section>
+
+      <section class="panel panel-results">
+        <div class="panel-header">
+          <h2>Result</h2>
+          <p class="results-meta">The figures update live with every change.</p>
+        </div>
+
+        <section class="headline-card">
+          <p class="headline-label">Free cash flow</p>
+          <p class="headline-value" id="resultFreeCashFlowMonth"></p>
+          <p class="headline-unit">per month, after all costs and the full mortgage payment</p>
+          <div id="assessmentBadge" class="assessment-badge">Loading assessment</div>
+          <p id="assessmentRange" class="assessment-range"></p>
+        </section>
+
+        <section class="assessment-card summary-card">
+          <p id="summaryInsight" class="summary-insight"></p>
+        </section>
+
+        <div class="metric-row">
+          <div class="metric metric--need">
+            <div class="metric-label">You need</div>
+            <div class="metric-value" id="resultEquity"></div>
+            <p class="metric-note">Equity: the part of the purchase price the bank does not finance, plus purchase costs and renovation.</p>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Free cash flow</div>
+            <div class="metric-value" id="resultFreeCashFlow"></div>
+            <p class="metric-note">What actually lands in your account.</p>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Wealth built through repayment</div>
+            <div class="metric-value" id="resultPrincipalWealth"></div>
+            <p class="metric-note">Not money in your account, but wealth: your tenant is paying off your loan.</p>
+          </div>
+          <div class="metric metric--sum">
+            <div class="metric-label">Total wealth built per year</div>
+            <div class="metric-value" id="resultEconomicEffect"></div>
+            <p class="metric-note">Free cash flow <strong>plus</strong> repayment — what this property really brings you per year, before tax.</p>
+            <p class="metric-note" data-appreciation hidden>With your appreciation it would be <strong id="resultEconomicEffectAppreciation"></strong>.</p>
+          </div>
+          <div class="metric metric--key">
+            <div class="metric-label">Return on equity (ROE)</div>
+            <div class="metric-value" id="resultRoe"></div>
+            <p class="metric-note">The wealth built above, divided by your equity. <strong>The number that matters</strong> — use it to compare two properties and to measure yourself against an ETF.</p>
+          </div>
+          <div class="metric metric--key" data-appreciation hidden>
+            <div class="metric-label">ROE incl. appreciation</div>
+            <div class="metric-value" id="resultRoeAppreciation"></div>
+            <p class="metric-note">Based on your appreciation assumption, not on income.</p>
+          </div>
+          <div class="metric metric--prefilter">
+            <div class="metric-label">Gross rental yield</div>
+            <div class="metric-value" id="resultGrossYield"></div>
+            <p class="metric-verdict" id="grossYieldVerdict"></p>
+            <p class="metric-note">Annual rent divided by purchase price, without purchase costs and without financing. A first look at the listing — nothing more.</p>
+          </div>
+        </div>
+
+        <section class="stress-card" id="rateStress" hidden>
+          <div class="stress-head">What if interest rates rise?</div>
+          <p class="stress-body" id="rateStressText"></p>
+          <p class="stress-advice">
+            That is why: <strong>go for a fixed rate.</strong> With a variable mortgage, today's rate is only a snapshot — the flat stays, the payment does not.
+          </p>
+        </section>
+
+        <section class="assessment-card assessment-card--top">
+          <p id="interpretationText" class="interpretation-text"></p>
+          <p id="verdictScope" class="verdict-scope"></p>
+          <div id="assessmentNote" class="assessment-note"></div>
+        </section>
+
+        <details class="details-results">
+          <summary>Detailed results</summary>
+          <div class="details-results-body">
+            <section class="result-card">
+              <h3>Investment overview</h3>
+              <dl class="result-list">
+                <div>
+                  <dt>Property transfer tax (ITP)</dt>
+                  <dd id="resultTransferTax"></dd>
+                </div>
+                <div>
+                  <dt>Other purchase costs</dt>
+                  <dd id="resultAncillaryCosts"></dd>
+                </div>
+                <div>
+                  <dt>Total purchase costs <span class="inline-meta">— ITP plus other costs</span></dt>
+                  <dd id="resultClosingCosts"></dd>
+                </div>
+                <div>
+                  <dt>Renovation</dt>
+                  <dd id="resultRenovation"></dd>
+                </div>
+                <div>
+                  <dt>Total investment <span class="inline-meta">— purchase price, purchase costs and renovation</span></dt>
+                  <dd id="resultTotalInvestment"></dd>
+                </div>
+                <div>
+                  <dt>Loan amount</dt>
+                  <dd id="resultLoanAmount"></dd>
+                </div>
+                <div>
+                  <dt>Loan-to-value (LTV) <span class="inline-meta">— share of the purchase price</span></dt>
+                  <dd id="resultLtv"></dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="result-card">
+              <h3>Rent and costs</h3>
+              <dl class="result-list">
+                <div>
+                  <dt>Annual rent (after vacancy)</dt>
+                  <dd id="resultAnnualRent"></dd>
+                </div>
+                <div>
+                  <dt>Maintenance reserve</dt>
+                  <dd id="resultMaintenance"></dd>
+                </div>
+                <div>
+                  <dt>Costs you cannot pass on</dt>
+                  <dd id="resultOtherCosts"></dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="result-card">
+              <h3>Financing</h3>
+              <dl class="result-list">
+                <div>
+                  <dt>Annual debt service / annuity</dt>
+                  <dd id="resultAnnuity"></dd>
+                </div>
+                <div>
+                  <dt>Interest in year 1</dt>
+                  <dd id="resultInterestYear1"></dd>
+                </div>
+                <div>
+                  <dt>Repayment in year 1</dt>
+                  <dd id="resultPrincipalYear1"></dd>
+                </div>
+                <div>
+                  <dt>Interest over the full term <span class="inline-meta">— this is where the term matters</span></dt>
+                  <dd id="resultTotalInterest"></dd>
+                </div>
+              </dl>
+              <p class="result-card-note">
+                The interest in the first year depends only on the loan amount, not on the term. So a longer term changes your monthly cash flow, but not the wealth built or the return on equity: what you save on the payment, you save on repayment. <br><br> The calculator shows the <strong>first year</strong>. Over the full term it does make a difference — see the interest over the full term above.
+              </p>
+            </section>
+
+
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <section class="spain-notes" aria-labelledby="spain-notes-title">
+      <h2 id="spain-notes-title">What is different when buying in Spain</h2>
+      <p><strong>Transfer tax by region.</strong> When you buy a resale flat in Spain, you pay the property transfer tax ITP. Each region sets its own rate: in the Valencia region it has been 9&nbsp;% since June 2026, in Madrid 6&nbsp;%. New builds are not subject to ITP; there you pay VAT (IVA) and stamp duty (AJD).</p>
+      <p><strong>No bank pays the purchase costs.</strong> On top come notary, land registry (Registro), gestoría and possibly an estate agent, typically 2 to 6&nbsp;% of the purchase price. Banks usually finance up to 80&nbsp;% of the purchase price. Purchase costs and renovation therefore come entirely from your equity.</p>
+      <p><strong>Variable is the rule, fixed is the better choice.</strong> Spanish mortgages are often variable, Euríbor plus a margin. The Euríbor was below zero in 2021 and around four percent in 2023. The calculator assumes a constant interest rate. So the result only holds with fixed-rate financing.</p>
+    </section>
+
+    <section class="cost-notes" id="cost-notes">
+      <p><span class="fn-mark">*</span> <strong>The property transfer tax (ITP)</strong> is set by each region — so the rate depends on where you buy. New builds are not subject to ITP at all, but to VAT (IVA) and stamp duty (AJD). Check the current rate for your region and enter it here.</p>
+      <p><span class="fn-mark">**</span> <strong>The other purchase costs</strong> include notary, land registry (Registro), gestoría, legal advice and any estate agent's commission paid by the buyer. Depending on the property and the process, they are typically between 2&nbsp;% and 6&nbsp;% of the purchase price.</p>
+    </section>
+
+    <section class="contact-block">
+      <p class="contact-kicker">Related</p>
+      <p><a href="/en/beckham-law-calculator/">Beckham Law calculator: what the end of the special regime costs</a> &nbsp;&middot;&nbsp; <a href="/en/guides/cash-flow-positive-property-spain/">Cash-flow positive property guide</a> &nbsp;&middot;&nbsp; <a href="/en/#guides">All guides</a></p>
+    </section>
+
+    <section class="contact-block">
+      <p class="contact-kicker">Feedback or technical notes on the calculator?</p>
+      <p><a href="/en/#contact">Get in touch</a>
+      </p>
+    </section>
+  </div>
+
+  <button class="sticky-result" id="stickyResult" type="button" hidden>
+    <span class="sticky-result-label">Free cash flow</span>
+    <span class="sticky-result-value" id="stickyResultValue"></span>
+    <span class="sticky-result-cta" aria-hidden="true">See result →</span>
+  </button>
+
+  <footer class="site-footer">
+    <div class="footer-brand">© 2026 Spanish Wealth Model</div>
+    <nav class="footer-links" aria-label="Legal links">
+      <a href="/en/">Guides</a>
+      <a href="/impressum.html" hreflang="de">Legal notice (German)</a>
+      <a href="/datenschutz.html" hreflang="de">Privacy policy (German)</a>
+      <a href="/rechtlicher-hinweis.html" hreflang="de">Disclaimer (German)</a>
+      <a href="/en/#contact">Contact</a>
+      <a href="#cookie-einstellungen" data-cookie-settings>Cookie settings</a>
+    </nav>
+    <div class="footer-copy">spanishwealthmodel.com</div>
+  </footer>
+
+  <script src="/cashflow-rechner/script.js?v=20261211-i18n"></script>
+</body>
+
+</html>

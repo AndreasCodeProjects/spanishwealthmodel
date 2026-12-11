@@ -9,6 +9,72 @@
 // Sozialversicherung, keine Werbungskosten, kein Abschlag fuer Vermietung.
 // Besteuert wird der Bruttobetrag.
 
+// Sprache: Die englische Seite (lang="en") nutzt dasselbe Skript. Nur Texte und
+// Zahlenformat haengen an der Sprache, die Rechnung nicht.
+const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+const LOCALE = EN ? 'en-GB' : 'de-DE';
+
+const TEXT = {
+  de: {
+    kosten: 'Kosten',
+    zinsen: 'Zinsen',
+    gebaeudeanteil: 'Gebäudeanteil',
+    abschreibung: 'Abschreibung',
+    abschlag: 'Abschlag',
+    sv: (satz, grenze) => `Sozialversicherung ${satz} % bis ${grenze}`,
+    wohnungen: (n) => (n === 1 ? '1 Wohnung' : `${n} Wohnungen`),
+    ohneBesser: 'Ohne Beckham bleibt dir mehr',
+    endeKostet: 'So viel kostet dich das Ende von Beckham',
+    proJahrMonat: (m) => `pro Jahr — das sind ${m} im Monat`,
+    jahr: ' / Jahr',
+    monat: ' / Monat',
+    afaJeWohnung: (x) => `${x} je Wohnung und Jahr`,
+    afaEigen: 'Von dir eingetragen — der Rechner prüft diesen Wert nicht.',
+    afaKataster: (x) => `Grundlage: Katasterwert des Gebäudes (${x}) — hier der höhere Wert.`,
+    afaHoeherAlsKataster: (x) => ` — höher als der Katasterwert von ${x}.`,
+    afaKatasterHinweis: '. Liegt dein Katasterwert darüber, zählt dieser.',
+    afaGrundlage: (a, p, b) => `Grundlage: ${a} Anschaffungskosten, davon ${p} % Gebäude = ${b}`,
+    ueber40: 'über 40 Wohnungen',
+    ueber40Note: 'Mit diesen Annahmen gleicht sich der Nachteil im geprüften Bereich nicht aus. Prüfe Gehalt, Miete und Abschreibung.',
+    keine: 'keine einzige',
+    keineNote: 'Bei diesem Gehalt ist das allgemeine Regime schon ohne Immobilien günstiger als Beckham — weil dort Sozialversicherung, Werbungskosten und mínimo personal abziehbar sind.',
+    bestand: (n) => (n === 1 ? 'eine Wohnung' : `${n} Wohnungen`),
+    fehlen: (bestand, f) => `Du hast ${bestand}. Es fehlen also noch ${f === 1 ? 'eine' : f}.`,
+    reicht: (bestand) => `Du hast ${bestand} — das reicht dafür bereits aus.`,
+    labelIbi: 'Gebäudeanteil, aus dem Bescheid errechnet (%)',
+    labelAnteil: 'Gebäudeanteil an den Anschaffungskosten (%)',
+  },
+  en: {
+    kosten: 'Costs',
+    zinsen: 'Interest',
+    gebaeudeanteil: 'Building share',
+    abschreibung: 'Depreciation',
+    abschlag: 'Reduction',
+    sv: (satz, grenze) => `Social security ${satz} % up to ${grenze}`,
+    wohnungen: (n) => (n === 1 ? '1 flat' : `${n} flats`),
+    ohneBesser: 'Without Beckham you keep more',
+    endeKostet: 'What the end of Beckham costs you',
+    proJahrMonat: (m) => `per year — that is ${m} a month`,
+    jahr: ' / year',
+    monat: ' / month',
+    afaJeWohnung: (x) => `${x} per flat and year`,
+    afaEigen: 'Entered by you — the calculator does not check this value.',
+    afaKataster: (x) => `Basis: cadastral value of the building (${x}) — the higher value here.`,
+    afaHoeherAlsKataster: (x) => ` — higher than the cadastral value of ${x}.`,
+    afaKatasterHinweis: '. If your cadastral value is higher, that one counts.',
+    afaGrundlage: (a, p, b) => `Basis: ${a} acquisition cost, of which ${p} % building = ${b}`,
+    ueber40: 'more than 40 flats',
+    ueber40Note: 'With these assumptions the disadvantage is not offset within the range checked. Check salary, rent and depreciation.',
+    keine: 'not a single one',
+    keineNote: 'At this salary the normal regime is already cheaper than Beckham without any property — because social security, the flat-rate expense allowance and the mínimo personal are deductible there.',
+    bestand: (n) => (n === 1 ? 'one flat' : `${n} flats`),
+    fehlen: (bestand, f) => `You have ${bestand}. So you still need ${f === 1 ? 'one more' : `${f} more`}.`,
+    reicht: (bestand) => `You have ${bestand} — that is already enough.`,
+    labelIbi: 'Building share, calculated from the IBI notice (%)',
+    labelAnteil: 'Building share of the acquisition cost (%)',
+  },
+}[EN ? 'en' : 'de'];
+
 const SKALEN = {
   estatal: [[0, 9.5], [12450, 12], [20200, 15], [35200, 18.5], [60000, 22.5], [300000, 24.5]],
   beckham: [[0, 24], [600000, 47]],
@@ -80,11 +146,11 @@ function setText(key, value) {
   }
 }
 
-const euro = (v) => new Intl.NumberFormat('de-DE', {
+const euro = (v) => new Intl.NumberFormat(LOCALE, {
   style: 'currency', currency: 'EUR', maximumFractionDigits: 0,
 }).format(v);
 
-const zahl = (v) => new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 }).format(v);
+const zahl = (v) => new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }).format(v);
 
 function clamp(v, min, max = Infinity) {
   return Math.min(Math.max(v, min), max);
@@ -198,12 +264,12 @@ function breakEven(maxN = 40) {
 function updateAssumptionSummary() {
   if (!elements.assumptionSummary) return;
   elements.assumptionSummary.textContent = [
-    `Kosten ${euro(state.costsPerFlat)}`,
-    `Zinsen ${euro(state.interestPerFlat)}`,
-    `Gebäudeanteil ${zahl(gebaeudeanteil())} %`,
-    `Abschreibung ${euro(abschreibung())}`,
-    `Abschlag ${zahl(state.rentReduction)} %`,
-    `Sozialversicherung ${zahl(state.ssRate)} % bis ${euro(state.ssCeiling)}`,
+    `${TEXT.kosten} ${euro(state.costsPerFlat)}`,
+    `${TEXT.zinsen} ${euro(state.interestPerFlat)}`,
+    `${TEXT.gebaeudeanteil} ${zahl(gebaeudeanteil())} %`,
+    `${TEXT.abschreibung} ${euro(abschreibung())}`,
+    `${TEXT.abschlag} ${zahl(state.rentReduction)} %`,
+    TEXT.sv(zahl(state.ssRate), euro(state.ssCeiling)),
   ].join(' · ');
 }
 
@@ -219,7 +285,7 @@ function renderVerlauf(bis) {
       klassen.push('ist-kipp');
     }
     zeilen.push(
-      `<tr class="${klassen.join(' ')}"><td>${n === 1 ? '1 Wohnung' : `${n} Wohnungen`}</td>`
+      `<tr class="${klassen.join(' ')}"><td>${TEXT.wohnungen(n)}</td>`
       + `<td>${euro(s.steuerB)}</td><td>${euro(s.steuerA)}</td>`
       + `<td>${diff >= 0 ? '+' : ''}${euro(diff)}</td></tr>`,
     );
@@ -262,10 +328,8 @@ function recalculate() {
   const differenz = jetzt.nettoA - jetzt.nettoB;   // positiv = ohne Beckham besser
 
   setText('headlineValue', `${differenz >= 0 ? '+' : ''}${euro(differenz)}`);
-  setText('headlineLabel', differenz >= 0
-    ? 'Ohne Beckham bleibt dir mehr'
-    : 'So viel kostet dich das Ende von Beckham');
-  setText('headlineUnit', `pro Jahr — das sind ${euro(Math.abs(differenz) / 12)} im Monat`);
+  setText('headlineLabel', differenz >= 0 ? TEXT.ohneBesser : TEXT.endeKostet);
+  setText('headlineUnit', TEXT.proJahrMonat(euro(Math.abs(differenz) / 12)));
 
   setText('grossBeckham', euro(state.grossSalary));
   setText('grossGeneral', euro(state.grossSalary));
@@ -277,38 +341,35 @@ function recalculate() {
   setText('ssGeneral', euro(jetzt.sv));
   setText('netBeckham', euro(jetzt.nettoB));
   setText('netGeneral', euro(jetzt.nettoA));
-  setText('diffYear', `${differenz >= 0 ? '+' : ''}${euro(differenz)} / Jahr`);
-  setText('diffMonth', `${differenz >= 0 ? '+' : ''}${euro(differenz / 12)} / Monat`);
+  setText('diffYear', `${differenz >= 0 ? '+' : ''}${euro(differenz)}${TEXT.jahr}`);
+  setText('diffMonth', `${differenz >= 0 ? '+' : ''}${euro(differenz / 12)}${TEXT.monat}`);
 
   const basis = abschreibungsbasis();
-  setText('resultDepreciation', `${euro(abschreibung())} je Wohnung und Jahr`);
+  setText('resultDepreciation', TEXT.afaJeWohnung(euro(abschreibung())));
   if (state.buildingMode === 'amount') {
-    setText('depreciationBasis', 'Von dir eingetragen — der Rechner prüft diesen Wert nicht.');
+    setText('depreciationBasis', TEXT.afaEigen);
   } else if (state.buildingMode === 'ibi' && basis.ausKataster > basis.ausAnschaffung) {
-    setText('depreciationBasis',
-      `Grundlage: Katasterwert des Gebäudes (${euro(basis.ausKataster)}) — hier der höhere Wert.`);
+    setText('depreciationBasis', TEXT.afaKataster(euro(basis.ausKataster)));
   } else {
     const vergleich = state.buildingMode === 'ibi'
-      ? ` — höher als der Katasterwert von ${euro(basis.ausKataster)}.`
-      : '. Liegt dein Katasterwert darüber, zählt dieser.';
+      ? TEXT.afaHoeherAlsKataster(euro(basis.ausKataster))
+      : TEXT.afaKatasterHinweis;
     setText('depreciationBasis',
-      `Grundlage: ${euro(basis.anschaffung)} Anschaffungskosten, davon ${zahl(gebaeudeanteil())} % Gebäude = ${euro(basis.ausAnschaffung)}${vergleich}`);
+      TEXT.afaGrundlage(euro(basis.anschaffung), zahl(gebaeudeanteil()), euro(basis.ausAnschaffung)) + vergleich);
   }
 
   const be = breakEven();
   if (be === null) {
-    setText('breakevenValue', 'über 40 Wohnungen');
-    setText('breakevenNote', 'Mit diesen Annahmen gleicht sich der Nachteil im geprüften Bereich nicht aus. Prüfe Gehalt, Miete und Abschreibung.');
+    setText('breakevenValue', TEXT.ueber40);
+    setText('breakevenNote', TEXT.ueber40Note);
   } else if (be === 0) {
-    setText('breakevenValue', 'keine einzige');
-    setText('breakevenNote', 'Bei diesem Gehalt ist das allgemeine Regime schon ohne Immobilien günstiger als Beckham — weil dort Sozialversicherung, Werbungskosten und mínimo personal abziehbar sind.');
+    setText('breakevenValue', TEXT.keine);
+    setText('breakevenNote', TEXT.keineNote);
   } else {
-    setText('breakevenValue', be === 1 ? '1 Wohnung' : `${be} Wohnungen`);
+    setText('breakevenValue', TEXT.wohnungen(be));
     const fehlen = be - state.flatCount;
-    const bestand = state.flatCount === 1 ? 'eine Wohnung' : `${state.flatCount} Wohnungen`;
-    setText('breakevenNote', fehlen > 0
-      ? `Du hast ${bestand}. Es fehlen also noch ${fehlen === 1 ? 'eine' : fehlen}.`
-      : `Du hast ${bestand} — das reicht dafür bereits aus.`);
+    const bestand = TEXT.bestand(state.flatCount);
+    setText('breakevenNote', fehlen > 0 ? TEXT.fehlen(bestand, fehlen) : TEXT.reicht(bestand));
   }
 
   renderVerlauf(Math.max((be === null ? 6 : be) + 2, state.flatCount + 2));
@@ -340,9 +401,7 @@ function updateBuildingModeUI() {
     if (ausIbi) elements.buildingShare.value = Math.round(gebaeudeanteil() * 10) / 10;
   }
   if (elements.buildingLabel) {
-    elements.buildingLabel.textContent = ausIbi
-      ? 'Gebäudeanteil, aus dem Bescheid errechnet (%)'
-      : 'Gebäudeanteil an den Anschaffungskosten (%)';
+    elements.buildingLabel.textContent = ausIbi ? TEXT.labelIbi : TEXT.labelAnteil;
   }
   elements.buildingToggles.forEach((b) => {
     b.classList.toggle('is-active', b.dataset.buildingMode === state.buildingMode);

@@ -1,3 +1,172 @@
+// Sprache: Die englische Seite (lang="en") nutzt dasselbe Skript. Nur Texte und
+// Zahlenformat haengen an der Sprache, die Rechnung nicht.
+const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+const LOCALE = EN ? 'en-GB' : 'de-DE';
+
+const TEXT_DE = {
+  leerstand: (n, z) => (n === 1 ? '1 Monat Leerstand' : `${z} Monate Leerstand`),
+  ruecklageProzent: (z) => `Rücklage ${z} %`,
+  ruecklageEuro: (e) => `Rücklage ${e}/Jahr`,
+  wertsteigerung: (z) => `${z} % Wertsteigerung`,
+  keineWertsteigerung: 'keine Wertsteigerung',
+  itp: (z) => `ITP ${z} %`,
+  nebenkosten: (z) => `Nebenkosten ${z} %`,
+  renovierung: (e) => `Renovierung ${e}`,
+  zins: (p) => `${p} Zins`,
+  laufzeit: (z) => `${z} Jahre Laufzeit`,
+  labelProzent: 'Instandhaltungsrücklage (% vom Kaufpreis)',
+  labelEuro: 'Instandhaltungsrücklage (€/Jahr)',
+  bewertung: {
+    unter: { badge: '⚠️ Unter der Zielrendite', range: 'Eigenkapitalrendite unter 5 % — weniger als ein ETF' },
+    etf: { badge: '⚠️ Etwa auf ETF-Niveau', range: 'Eigenkapitalrendite zwischen 5 % und 8 %' },
+    gut: { badge: '✅ Attraktiv', range: 'Eigenkapitalrendite zwischen 8 % und 13 % — über ETF-Niveau' },
+    stark: { badge: 'Starkes Ergebnis — Annahmen prüfen', range: 'Eigenkapitalrendite über 13 % — in diesem Markt ungewöhnlich' },
+  },
+  schnellfilter: ['meist nicht passend', 'prüfenswert — solide Basis', 'sehr interessant', 'genau prüfen — mögliche versteckte Risiken'],
+  scopeMit: (roe, w, roeW) => `Diese Bewertung beruht allein auf Miete und Finanzierung — die Eigenkapitalrendite liegt bei `
+    + `${roe}. Mit deinen ${w} % `
+    + `Wertsteigerung wären es ${roeW}. Das kommt `
+    + `obendrauf, bleibt aber eine Annahme und keine Einnahme.`,
+  scopeOhne: 'Diese Bewertung beruht allein auf Miete und Finanzierung. Eine mögliche '
+    + 'Wertsteigerung ist nicht enthalten — sie käme obendrauf. Trag sie unter '
+    + '„Annahmen anpassen“ ein, wenn du sie sehen willst.',
+  stressKippt: (alt, neu, zuzahlung, jetzt, rendite) => `Steigt der Zins von ${alt} auf ${neu}, zahlst du ${zuzahlung} pro Monat drauf — statt ${jetzt} einzunehmen. Die Eigenkapitalrendite fällt auf ${rendite}.`,
+  stress: (alt, neu, dann, jetzt, rendite) => `Steigt der Zins von ${alt} auf ${neu}, bleiben ${dann} pro Monat statt ${jetzt}. Die Eigenkapitalrendite läge dann bei ${rendite}.`,
+  deutung: [
+    'Das Objekt trägt sich nach Finanzierung nicht selbst — du zahlst jeden Monat zu. Prüfe Kaufpreis, Finanzierung oder die angesetzte Miete.',
+    'Das Objekt deckt seine Kosten, aber es bleibt weniger übrig als bei einem breit gestreuten ETF — bei deutlich mehr Aufwand, weniger Liquidität und dem Risiko eines einzelnen Objekts.',
+    'Das liegt etwa auf dem Niveau eines breit gestreuten ETF. Dafür bindest du Kapital in einem einzelnen Objekt und steckst Arbeit hinein. Das lohnt sich nur mit einem guten Grund.',
+    'Attraktiver Basisfall. Das Objekt liegt spürbar über dem, was ein breit gestreuter ETF liefert, und entschädigt damit für Aufwand und Klumpenrisiko.',
+    'Starkes Ergebnis — und in diesem Markt ungewöhnlich. Prüfe die Annahmen besonders sorgfältig: Ist der Kaufpreis realistisch? Ist die Miete dauerhaft erzielbar?',
+  ],
+  massstab: `
+  <p><strong>Woran gemessen wird:</strong> an einem breit gestreuten Aktien-ETF.
+  Der MSCI World hat über rollierende Fünfzehnjahreszeiträume seit 1975 rund
+  8&nbsp;% im Jahr gebracht — im schlechtesten Zeitraum 1,3&nbsp;%, im besten
+  über 14&nbsp;%. Das ist die Alternative, die du immer hast: ohne Kredit, ohne
+  Arbeit, jederzeit verkäuflich.</p>
+  <p><strong>Der Vergleich hinkt dabei zugunsten des ETF.</strong> Dessen Rendite
+  enthält den Kursgewinn. Die Eigenkapitalrendite hier enthält <em>weder Wertsteigerung noch
+  Steuerwirkung</em> — beides käme bei der Wohnung noch obendrauf. Wer die
+  8&nbsp;% auf dieser bewusst pessimistischen Rechnung erreicht, liegt real
+  also darüber.</p>
+`,
+  hebel: `
+  <p>Verbessern lässt sich das üblicherweise über:</p>
+  <ul>
+    <li>besserer Kaufpreis — der stärkste Hebel im Gespräch</li>
+    <li>höhere Mieteinnahme, sofern der Markt sie hergibt</li>
+    <li>bessere Finanzierungskonditionen</li>
+  </ul>
+`,
+  noteNegativ: `<p>Bei der nächsten größeren Reparatur wird das unangenehm: Du musst dann
+      aus eigener Tasche nachlegen, während das Objekt ohnehin schon Geld kostet.</p>`,
+  noteUnter: `<p>Dafür bindest du Kapital, nimmst Kredit auf und hast Arbeit mit Mietern,
+      Handwerkern und Behörden. Dieses Verhältnis geht nicht auf.</p>`,
+  noteEtf: `<p>Für denselben Ertrag nimmst du hier deutlich mehr auf dich: ein einzelnes
+      Objekt statt breiter Streuung, gebundenes Kapital und laufenden Aufwand.</p>
+      <p>Das kann sich trotzdem lohnen — etwa wenn du der Lage langfristig mehr
+      zutraust oder die Steuerwirkung in deinem Fall stark ist. Ein Selbstläufer
+      ist es nicht.</p>`,
+  noteGut: `<p>Prüfe trotzdem, ob die angesetzte Miete dauerhaft erzielbar ist. Sie ist
+      die Zahl, bei der sich die meisten selbst betrügen — und sie trägt das
+      ganze Ergebnis.</p>`,
+  noteStark: `<p>Bruttomietrenditen über 10&nbsp;% gibt es in spanischen Großstädten
+    praktisch nicht. Prüfe deshalb besonders sorgfältig:</p>
+    <ul>
+      <li>Ist der Kaufpreis realistisch, oder steckt ein Sanierungsstau dahinter?</li>
+      <li>Ist die Miete dauerhaft erzielbar, oder nur kurzfristig?</li>
+      <li>Stimmen Leerstand und Rücklage für dieses Objekt?</li>
+    </ul>`,
+  ekVoll: 'Das Darlehen deckt die gesamte Investition. Eine Eigenkapitalrendite lässt sich dann nicht sinnvoll berechnen.',
+  ekBedarf: (e) => `Dafür brauchst du ${e} Eigenkapital — Nebenkosten und Renovierung zahlt keine Bank mit.`,
+  jahr: ' / Jahr',
+  monat: ' / Monat',
+  schnellfilterLabel: (v) => `Schnellfilter des Buchs: ${v}`,
+  fazit: (m, t) => `💡 Dieses Objekt erwirtschaftet ${m} freien Cashflow pro Monat und baut ${t} pro Jahr an Eigenkapital auf.`,
+};
+
+const TEXT_EN = {
+  leerstand: (n, z) => (n === 1 ? '1 month vacancy' : `${z} months vacancy`),
+  ruecklageProzent: (z) => `Reserve ${z} %`,
+  ruecklageEuro: (e) => `Reserve ${e}/year`,
+  wertsteigerung: (z) => `${z} % appreciation`,
+  keineWertsteigerung: 'no appreciation',
+  itp: (z) => `ITP ${z} %`,
+  nebenkosten: (z) => `Other costs ${z} %`,
+  renovierung: (e) => `Renovation ${e}`,
+  zins: (p) => `${p} interest`,
+  laufzeit: (z) => `${z} year term`,
+  labelProzent: 'Maintenance reserve (% of purchase price)',
+  labelEuro: 'Maintenance reserve (€/year)',
+  bewertung: {
+    unter: { badge: '⚠️ Below the target return', range: 'Return on equity below 5 % — less than an ETF' },
+    etf: { badge: '⚠️ Roughly ETF level', range: 'Return on equity between 5 % and 8 %' },
+    gut: { badge: '✅ Attractive', range: 'Return on equity between 8 % and 13 % — above ETF level' },
+    stark: { badge: 'Strong result — check your assumptions', range: 'Return on equity above 13 % — unusual in this market' },
+  },
+  schnellfilter: ['usually not a fit', 'worth checking — solid basis', 'very interesting', 'check carefully — possible hidden risks'],
+  scopeMit: (roe, w, roeW) => `This assessment is based on rent and financing only — the return on equity is `
+    + `${roe}. With your ${w} % appreciation it would be ${roeW}. That comes on top, `
+    + `but it remains an assumption, not income.`,
+  scopeOhne: 'This assessment is based on rent and financing only. Possible appreciation '
+    + 'is not included — it would come on top. Enter it under '
+    + '“Adjust assumptions” if you want to see it.',
+  stressKippt: (alt, neu, zuzahlung, jetzt, rendite) => `If the interest rate rises from ${alt} to ${neu}, you pay ${zuzahlung} a month out of pocket — instead of taking in ${jetzt}. The return on equity falls to ${rendite}.`,
+  stress: (alt, neu, dann, jetzt, rendite) => `If the interest rate rises from ${alt} to ${neu}, ${dann} a month remains instead of ${jetzt}. The return on equity would then be ${rendite}.`,
+  deutung: [
+    'After financing, the property does not pay for itself — you top it up every month. Check the purchase price, the financing or the rent you assumed.',
+    'The property covers its costs, but less remains than with a broadly diversified ETF — with much more work, less liquidity and the risk of a single property.',
+    'That is roughly the level of a broadly diversified ETF. For it, you tie up capital in a single property and put work into it. That only pays off with a good reason.',
+    'Attractive base case. The property is noticeably above what a broadly diversified ETF delivers, and so compensates for the work and the concentration risk.',
+    'Strong result — and unusual in this market. Check the assumptions particularly carefully: is the purchase price realistic? Can the rent be achieved permanently?',
+  ],
+  massstab: `
+  <p><strong>What it is measured against:</strong> a broadly diversified equity ETF.
+  Over rolling fifteen-year periods since 1975, the MSCI World has returned around
+  8&nbsp;% a year — 1.3&nbsp;% in the worst period, over 14&nbsp;% in the best.
+  That is the alternative you always have: no loan, no work, sellable any time.</p>
+  <p><strong>The comparison favours the ETF.</strong> Its return includes price
+  gains. The return on equity here includes <em>neither appreciation nor tax
+  effects</em> — both would come on top for the flat. If you reach 8&nbsp;% on this
+  deliberately pessimistic calculation, you are really above it.</p>
+`,
+  hebel: `
+  <p>The usual ways to improve it:</p>
+  <ul>
+    <li>a better purchase price — the strongest lever in negotiations</li>
+    <li>higher rent, if the market supports it</li>
+    <li>better financing terms</li>
+  </ul>
+`,
+  noteNegativ: `<p>The next bigger repair will hurt: you will have to pay out of your own
+      pocket while the property is already costing you money.</p>`,
+  noteUnter: `<p>For this you tie up capital, take on a loan and deal with tenants,
+      tradespeople and authorities. That ratio does not work out.</p>`,
+  noteEtf: `<p>For the same return you take on much more here: a single property
+      instead of broad diversification, tied-up capital and ongoing work.</p>
+      <p>It can still be worth it — for example if you expect more from the location
+      in the long run or the tax effect is strong in your case. It is not a sure thing.</p>`,
+  noteGut: `<p>Still, check whether the rent you assumed can be achieved permanently.
+      It is the number most people fool themselves with — and it carries the
+      whole result.</p>`,
+  noteStark: `<p>Gross rental yields above 10&nbsp;% practically do not exist in large
+    Spanish cities. So check particularly carefully:</p>
+    <ul>
+      <li>Is the purchase price realistic, or is there a renovation backlog behind it?</li>
+      <li>Can the rent be achieved permanently, or only short term?</li>
+      <li>Are vacancy and reserve right for this property?</li>
+    </ul>`,
+  ekVoll: 'The loan covers the entire investment. A return on equity cannot be calculated meaningfully then.',
+  ekBedarf: (e) => `For this you need ${e} of equity — no bank pays for purchase costs and renovation.`,
+  jahr: ' / year',
+  monat: ' / month',
+  schnellfilterLabel: (v) => `The book's quick filter: ${v}`,
+  fazit: (m, t) => `💡 This property generates ${m} of free cash flow a month and builds ${t} of equity a year.`,
+};
+
+const TEXT = EN ? TEXT_EN : TEXT_DE;
+
 const defaults = {
   purchasePrice: 143000,
   itpPercent: 9,
@@ -140,7 +309,7 @@ function readNumber(input, fallback = 0) {
 }
 
 function formatCurrency(value) {
-  return new Intl.NumberFormat('de-DE', {
+  return new Intl.NumberFormat(LOCALE, {
     style: 'currency',
     currency: 'EUR',
     maximumFractionDigits: 0,
@@ -148,7 +317,7 @@ function formatCurrency(value) {
 }
 
 function formatPercent(value) {
-  const zahl = new Intl.NumberFormat('de-DE', {
+  const zahl = new Intl.NumberFormat(LOCALE, {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   }).format(value);
@@ -156,7 +325,7 @@ function formatPercent(value) {
 }
 
 function formatNumber(value) {
-  return new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }).format(value);
 }
 
 // Ergebnisfelder koennen sich beim Umbau der Seite aendern. Ein fehlendes Feld
@@ -174,23 +343,21 @@ function setText(key, value) {
 // womit gerechnet wird, ohne alle Felder aufzuklappen.
 function updateAssumptionSummary() {
   if (!elements.assumptionSummary) return;
-  const leerstand = state.vacancyMonths === 1
-    ? '1 Monat Leerstand'
-    : `${formatNumber(state.vacancyMonths)} Monate Leerstand`;
+  const leerstand = TEXT.leerstand(state.vacancyMonths, formatNumber(state.vacancyMonths));
   const ruecklage = state.maintenanceMode === 'percent'
-    ? `Rücklage ${formatNumber(state.maintenanceValue)} %`
-    : `Rücklage ${formatCurrency(state.maintenanceValue)}/Jahr`;
+    ? TEXT.ruecklageProzent(formatNumber(state.maintenanceValue))
+    : TEXT.ruecklageEuro(formatCurrency(state.maintenanceValue));
   const wertsteigerung = state.appreciationRate > 0
-    ? `${formatNumber(state.appreciationRate)} % Wertsteigerung`
-    : 'keine Wertsteigerung';
+    ? TEXT.wertsteigerung(formatNumber(state.appreciationRate))
+    : TEXT.keineWertsteigerung;
 
   elements.assumptionSummary.textContent = [
-    `ITP ${formatNumber(state.itpPercent)} %`,
-    `Nebenkosten ${formatNumber(state.ancillaryPercent)} %`,
-    ...(state.renovation > 0 ? [`Renovierung ${formatCurrency(state.renovation)}`] : []),
+    TEXT.itp(formatNumber(state.itpPercent)),
+    TEXT.nebenkosten(formatNumber(state.ancillaryPercent)),
+    ...(state.renovation > 0 ? [TEXT.renovierung(formatCurrency(state.renovation))] : []),
     leerstand,
-    `${formatPercent(state.interestRate)} Zins`,
-    `${formatNumber(state.loanTerm)} Jahre Laufzeit`,
+    TEXT.zins(formatPercent(state.interestRate)),
+    TEXT.laufzeit(formatNumber(state.loanTerm)),
     ruecklage,
     wertsteigerung,
   ].join(' · ');
@@ -266,9 +433,7 @@ function fillInputs() {
 
 function updateMaintenanceModeUI() {
   const percentMode = state.maintenanceMode === 'percent';
-  elements.maintenanceLabel.textContent = percentMode
-    ? 'Instandhaltungsrücklage (% vom Kaufpreis)'
-    : 'Instandhaltungsrücklage (€/Jahr)';
+  elements.maintenanceLabel.textContent = percentMode ? TEXT.labelProzent : TEXT.labelEuro;
   elements.maintenanceValue.step = percentMode ? '0.1' : '50';
 
   elements.maintenanceToggleButtons.forEach((button) => {
@@ -294,28 +459,24 @@ const ETF_VERGLEICH = 8;
 function getAssessment(roe) {
   if (roe < 5) {
     return {
-      badge: '⚠️ Unter der Zielrendite',
-      range: 'Eigenkapitalrendite unter 5 % — weniger als ein ETF',
+      ...TEXT.bewertung.unter,
       tone: 'is-warning-soft',
     };
   }
   if (roe < ETF_VERGLEICH) {
     return {
-      badge: '⚠️ Etwa auf ETF-Niveau',
-      range: 'Eigenkapitalrendite zwischen 5 % und 8 %',
+      ...TEXT.bewertung.etf,
       tone: 'is-warning',
     };
   }
   if (roe <= 13) {
     return {
-      badge: '✅ Attraktiv',
-      range: 'Eigenkapitalrendite zwischen 8 % und 13 % — über ETF-Niveau',
+      ...TEXT.bewertung.gut,
       tone: 'is-positive',
     };
   }
   return {
-    badge: 'Starkes Ergebnis — Annahmen prüfen',
-    range: 'Eigenkapitalrendite über 13 % — in diesem Markt ungewöhnlich',
+    ...TEXT.bewertung.stark,
     tone: 'is-strong',
   };
 }
@@ -347,28 +508,23 @@ function getRateStress({ loanAmount, equity, annualRent, maintenance, otherCosts
 // Schnellfilter aus Phase 3 des Buchs: ein Urteil allein aus Kaufpreis und
 // Miete, noch ohne Finanzierung. Bewusst dieselben Grenzen wie im Buch.
 function getGrossYieldVerdict(grossYield) {
-  if (grossYield < 5) return 'meist nicht passend';
-  if (grossYield < 8) return 'prüfenswert — solide Basis';
-  if (grossYield <= 10) return 'sehr interessant';
-  return 'genau prüfen — mögliche versteckte Risiken';
+  if (grossYield < 5) return TEXT.schnellfilter[0];
+  if (grossYield < 8) return TEXT.schnellfilter[1];
+  if (grossYield <= 10) return TEXT.schnellfilter[2];
+  return TEXT.schnellfilter[3];
 }
 
 function renderVerdictScope(roe, roeWithAppreciation) {
   if (!elements.verdictScope) return;
 
   if (state.appreciationRate > 0) {
-    elements.verdictScope.textContent =
-      `Diese Bewertung beruht allein auf Miete und Finanzierung — die Eigenkapitalrendite liegt bei `
-      + `${formatPercent(roe)}. Mit deinen ${formatNumber(state.appreciationRate)} % `
-      + `Wertsteigerung wären es ${formatPercent(roeWithAppreciation)}. Das kommt `
-      + `obendrauf, bleibt aber eine Annahme und keine Einnahme.`;
+    elements.verdictScope.textContent = TEXT.scopeMit(
+      formatPercent(roe), formatNumber(state.appreciationRate), formatPercent(roeWithAppreciation),
+    );
     return;
   }
 
-  elements.verdictScope.textContent =
-    'Diese Bewertung beruht allein auf Miete und Finanzierung. Eine mögliche '
-    + 'Wertsteigerung ist nicht enthalten — sie käme obendrauf. Trag sie unter '
-    + '„Annahmen anpassen“ ein, wenn du sie sehen willst.';
+  elements.verdictScope.textContent = TEXT.scopeOhne;
 }
 
 function renderRateStress(stress, freeCashFlowMonth) {
@@ -391,58 +547,39 @@ function renderRateStress(stress, freeCashFlowMonth) {
   elements.rateStress.classList.toggle('is-critical', kippt);
 
   elements.rateStressText.textContent = kippt
-    ? `Steigt der Zins von ${zinsAlt} auf ${zinsNeu}, zahlst du ${zuzahlung} pro Monat drauf — statt ${jetzt} einzunehmen. Die Eigenkapitalrendite fällt auf ${rendite}.`
-    : `Steigt der Zins von ${zinsAlt} auf ${zinsNeu}, bleiben ${dann} pro Monat statt ${jetzt}. Die Eigenkapitalrendite läge dann bei ${rendite}.`;
+    ? TEXT.stressKippt(zinsAlt, zinsNeu, zuzahlung, jetzt, rendite)
+    : TEXT.stress(zinsAlt, zinsNeu, dann, jetzt, rendite);
 }
 
 function getInterpretation(roe, freeCashFlow) {
   if (freeCashFlow < 0) {
-    return 'Das Objekt trägt sich nach Finanzierung nicht selbst — du zahlst jeden Monat zu. Prüfe Kaufpreis, Finanzierung oder die angesetzte Miete.';
+    return TEXT.deutung[0];
   }
 
   if (roe < 5) {
-    return 'Das Objekt deckt seine Kosten, aber es bleibt weniger übrig als bei einem breit gestreuten ETF — bei deutlich mehr Aufwand, weniger Liquidität und dem Risiko eines einzelnen Objekts.';
+    return TEXT.deutung[1];
   }
 
   if (roe < ETF_VERGLEICH) {
-    return 'Das liegt etwa auf dem Niveau eines breit gestreuten ETF. Dafür bindest du Kapital in einem einzelnen Objekt und steckst Arbeit hinein. Das lohnt sich nur mit einem guten Grund.';
+    return TEXT.deutung[2];
   }
 
   if (roe <= 13) {
-    return 'Attraktiver Basisfall. Das Objekt liegt spürbar über dem, was ein breit gestreuter ETF liefert, und entschädigt damit für Aufwand und Klumpenrisiko.';
+    return TEXT.deutung[3];
   }
 
-  return 'Starkes Ergebnis — und in diesem Markt ungewöhnlich. Prüfe die Annahmen besonders sorgfältig: Ist der Kaufpreis realistisch? Ist die Miete dauerhaft erzielbar?';
+  return TEXT.deutung[4];
 }
 
 
-const MASSSTAB = `
-  <p><strong>Woran gemessen wird:</strong> an einem breit gestreuten Aktien-ETF.
-  Der MSCI World hat über rollierende Fünfzehnjahreszeiträume seit 1975 rund
-  8&nbsp;% im Jahr gebracht — im schlechtesten Zeitraum 1,3&nbsp;%, im besten
-  über 14&nbsp;%. Das ist die Alternative, die du immer hast: ohne Kredit, ohne
-  Arbeit, jederzeit verkäuflich.</p>
-  <p><strong>Der Vergleich hinkt dabei zugunsten des ETF.</strong> Dessen Rendite
-  enthält den Kursgewinn. Die Eigenkapitalrendite hier enthält <em>weder Wertsteigerung noch
-  Steuerwirkung</em> — beides käme bei der Wohnung noch obendrauf. Wer die
-  8&nbsp;% auf dieser bewusst pessimistischen Rechnung erreicht, liegt real
-  also darüber.</p>
-`;
+const MASSSTAB = TEXT.massstab;
 
-const HEBEL = `
-  <p>Verbessern lässt sich das üblicherweise über:</p>
-  <ul>
-    <li>besserer Kaufpreis — der stärkste Hebel im Gespräch</li>
-    <li>höhere Mieteinnahme, sofern der Markt sie hergibt</li>
-    <li>bessere Finanzierungskonditionen</li>
-  </ul>
-`;
+const HEBEL = TEXT.hebel;
 
 function getAssessmentNote(roe, freeCashFlow) {
   if (freeCashFlow < 0) {
     return `
-      <p>Bei der nächsten größeren Reparatur wird das unangenehm: Du musst dann
-      aus eigener Tasche nachlegen, während das Objekt ohnehin schon Geld kostet.</p>
+      ${TEXT.noteNegativ}
       ${HEBEL}
       ${MASSSTAB}
     `;
@@ -450,8 +587,7 @@ function getAssessmentNote(roe, freeCashFlow) {
 
   if (roe < 5) {
     return `
-      <p>Dafür bindest du Kapital, nimmst Kredit auf und hast Arbeit mit Mietern,
-      Handwerkern und Behörden. Dieses Verhältnis geht nicht auf.</p>
+      ${TEXT.noteUnter}
       ${HEBEL}
       ${MASSSTAB}
     `;
@@ -459,11 +595,7 @@ function getAssessmentNote(roe, freeCashFlow) {
 
   if (roe < ETF_VERGLEICH) {
     return `
-      <p>Für denselben Ertrag nimmst du hier deutlich mehr auf dich: ein einzelnes
-      Objekt statt breiter Streuung, gebundenes Kapital und laufenden Aufwand.</p>
-      <p>Das kann sich trotzdem lohnen — etwa wenn du der Lage langfristig mehr
-      zutraust oder die Steuerwirkung in deinem Fall stark ist. Ein Selbstläufer
-      ist es nicht.</p>
+      ${TEXT.noteEtf}
       ${HEBEL}
       ${MASSSTAB}
     `;
@@ -471,21 +603,13 @@ function getAssessmentNote(roe, freeCashFlow) {
 
   if (roe <= 13) {
     return `
-      <p>Prüfe trotzdem, ob die angesetzte Miete dauerhaft erzielbar ist. Sie ist
-      die Zahl, bei der sich die meisten selbst betrügen — und sie trägt das
-      ganze Ergebnis.</p>
+      ${TEXT.noteGut}
       ${MASSSTAB}
     `;
   }
 
   return `
-    <p>Bruttomietrenditen über 10&nbsp;% gibt es in spanischen Großstädten
-    praktisch nicht. Prüfe deshalb besonders sorgfältig:</p>
-    <ul>
-      <li>Ist der Kaufpreis realistisch, oder steckt ein Sanierungsstau dahinter?</li>
-      <li>Ist die Miete dauerhaft erzielbar, oder nur kurzfristig?</li>
-      <li>Stimmen Leerstand und Rücklage für dieses Objekt?</li>
-    </ul>
+    ${TEXT.noteStark}
     ${MASSSTAB}
   `;
 }
@@ -534,8 +658,8 @@ function recalculate() {
   const roeWithAppreciation = equity > 0 ? (totalEconomicEffectWithAppreciation / equity) * 100 : 0;
 
   elements.equityHint.textContent = equity <= 0
-    ? 'Das Darlehen deckt die gesamte Investition. Eine Eigenkapitalrendite lässt sich dann nicht sinnvoll berechnen.'
-    : `Dafür brauchst du ${formatCurrency(equity)} Eigenkapital — Nebenkosten und Renovierung zahlt keine Bank mit.`;
+    ? TEXT.ekVoll
+    : TEXT.ekBedarf(formatCurrency(equity));
 
   setText('resultTransferTax', formatCurrency(transferTax));
   setText('resultAncillaryCosts', formatCurrency(ancillaryCosts));
@@ -552,18 +676,18 @@ function recalculate() {
   setText('resultInterestYear1', formatCurrency(interestYear1));
   setText('resultPrincipalYear1', formatCurrency(principalYear1));
   setText('resultTotalInterest', formatCurrency(Math.max(annuity * state.loanTerm - loanAmount, 0)));
-  setText('resultOperatingCashFlow', `${formatCurrency(operatingCashFlow)} / Jahr`);
-  setText('resultFreeCashFlow', `${formatCurrency(freeCashFlow)} / Jahr`);
+  setText('resultOperatingCashFlow', `${formatCurrency(operatingCashFlow)}${TEXT.jahr}`);
+  setText('resultFreeCashFlow', `${formatCurrency(freeCashFlow)}${TEXT.jahr}`);
   const grossYield = state.purchasePrice > 0
     ? ((state.monthlyRent * 12) / state.purchasePrice) * 100
     : 0;
   setText('resultGrossYield', formatPercent(grossYield));
-  setText('grossYieldVerdict', `Schnellfilter des Buchs: ${getGrossYieldVerdict(grossYield)}`);
-  setText('resultFreeCashFlowMonth', `${formatCurrency(freeCashFlowMonth)} / Monat`);
-  setText('stickyResultValue', `${formatCurrency(freeCashFlowMonth)} / Monat`);
-  setText('resultPrincipalWealth', `${formatCurrency(principalYear1)} / Jahr`);
-  setText('resultEconomicEffect', `${formatCurrency(totalEconomicEffect)} / Jahr`);
-  setText('resultEconomicEffectAppreciation', `${formatCurrency(totalEconomicEffectWithAppreciation)} / Jahr`);
+  setText('grossYieldVerdict', TEXT.schnellfilterLabel(getGrossYieldVerdict(grossYield)));
+  setText('resultFreeCashFlowMonth', `${formatCurrency(freeCashFlowMonth)}${TEXT.monat}`);
+  setText('stickyResultValue', `${formatCurrency(freeCashFlowMonth)}${TEXT.monat}`);
+  setText('resultPrincipalWealth', `${formatCurrency(principalYear1)}${TEXT.jahr}`);
+  setText('resultEconomicEffect', `${formatCurrency(totalEconomicEffect)}${TEXT.jahr}`);
+  setText('resultEconomicEffectAppreciation', `${formatCurrency(totalEconomicEffectWithAppreciation)}${TEXT.jahr}`);
   setText('resultRoe', formatPercent(roe));
   setText('resultRoeAppreciation', formatPercent(roeWithAppreciation));
 
@@ -580,7 +704,7 @@ function recalculate() {
   setText('assessmentBadge', assessment.badge);
   setText('assessmentRange', assessment.range);
   setText('interpretationText', getInterpretation(roe, freeCashFlow));
-  setText('summaryInsight', `💡 Dieses Objekt erwirtschaftet ${formatCurrency(freeCashFlowMonth)} freien Cashflow pro Monat und baut ${formatCurrency(principalYear1)} pro Jahr an Eigenkapital auf.`);
+  setText('summaryInsight', TEXT.fazit(formatCurrency(freeCashFlowMonth), formatCurrency(principalYear1)));
   elements.assessmentNote.innerHTML = getAssessmentNote(roe, freeCashFlow);
 }
 
