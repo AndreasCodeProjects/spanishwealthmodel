@@ -238,10 +238,10 @@ body > nav.is-open .nav-toggle-lines::after  { transform: rotate(-45deg); }
 .blog-stage h3 { font-size: 1.45rem; font-weight: 500; margin: 0.35rem 0 0.5rem; }
 .blog-stage p { font-size: 0.88rem; color: #4E443A; line-height: 1.7; margin-bottom: 1rem; }
 .blog-stage ul { list-style: none; margin-top: auto; border-top: 1px solid var(--border); padding-top: 0.8rem; }
-.blog-stage li { font-size: 0.86rem; padding: 0.3rem 0; }
+.blog-stage li { font-size: 0.86rem; padding: 0.3rem 0 0.3rem 1.25em; position: relative; }
 .blog-stage li a { color: var(--navy); border-bottom: 1px solid var(--border-gold); }
 .blog-stage li a:hover { color: var(--gold); border-color: var(--gold); }
-.blog-stage li a::before { content: '→ '; color: var(--gold); }
+.blog-stage li a::before { content: '→'; color: var(--gold); position: absolute; left: 0; }
 .blog-card h3 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.5rem; }
 .blog-list.has-stages { max-width: none; }
 .blog-articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
