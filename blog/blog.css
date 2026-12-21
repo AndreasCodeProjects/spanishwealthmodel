@@ -126,6 +126,11 @@ body > nav.is-open .nav-toggle-lines::after  { transform: rotate(-45deg); }
 .art-quote p:last-child { margin-bottom: 0; }
 .art-anekdote p:first-child { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; }
 
+.art-figure { margin: 1.6rem 0 1.9rem; max-width: 460px; }
+.art-figure a { border-bottom: 0; }
+.art-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--r); background: #fff; }
+.art-figure figcaption { margin-top: 0.6rem; font-size: 0.82rem; line-height: 1.6; color: var(--stone); }
+
 .art-table-wrap { overflow-x: auto; margin: 1.6rem 0; }
 .art-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .art-table th {
