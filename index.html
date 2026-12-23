@@ -78,7 +78,8 @@
       "image": "https://spanishwealthmodel.com/andreas_steinhausen_freigeschn.png",
       "sameAs": [
         "https://www.linkedin.com/in/andreas-steinhausen",
-        "https://www.facebook.com/profile.php?id=61595354755976"
+        "https://www.facebook.com/profile.php?id=61595354755976",
+        "https://www.amazon.de/stores/Andreas-Steinhausen/author/B0HXGGC8S2"
       ],
       "knowsAbout": [
         "Auswandern nach Spanien",
@@ -544,6 +545,10 @@ blockquote {
 }
 .author-fact { font-size: 0.9rem; color: #7A9AAA; display: flex; gap: 0.5rem; line-height: 1.5; font-weight: 400; }
 .author-fact::before { content: '—'; color: var(--gold-light); flex-shrink: 0; }
+.author-link { display: inline-block; margin-top: 1.4rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-light); border-bottom: 1px solid rgba(212,170,85,0.45); padding-bottom: 0.15rem; transition: color 0.2s, border-color 0.2s; }
+.author-link:hover { color: #EFE7D6; border-color: var(--gold-light); }
+.channel-sublink { color: var(--gold-light); border-bottom: 1px solid rgba(212,170,85,0.45); white-space: nowrap; }
+.channel-sublink:hover { color: #EFE7D6; }
 .author-body p { font-size: 0.96rem; color: #5A4E42; line-height: 1.82; font-weight: 400; margin-bottom: 1.1rem; max-width: 720px; }
 
 /* ── CALCULATOR ── */
@@ -1108,6 +1113,7 @@ footer {
           <div class="author-fact">Beckham-Law persönlich beantragt und genutzt</div>
           <div class="author-fact">Baut Vermögen neben einer Vollzeitstelle auf</div>
         </div>
+        <a class="author-link" href="https://www.amazon.de/stores/Andreas-Steinhausen/author/B0HXGGC8S2" target="_blank" rel="noopener">Autorenseite bei Amazon →</a>
       </div>
     </div>
     <div class="author-body">
@@ -1136,7 +1142,7 @@ footer {
       <div class="channel-rank">Erste Wahl</div>
       <h3 class="channel-name">Amazon</h3>
       <div class="channel-formats"><span>Softcover</span><span>Hardcover</span></div>
-      <p class="channel-text">Ich freue mich über deine Rezension auf Amazon.</p>
+      <p class="channel-text">Ich freue mich über deine Rezension auf Amazon. <a class="channel-sublink" href="https://www.amazon.de/stores/Andreas-Steinhausen/author/B0HXGGC8S2" target="_blank" rel="noopener">Zur Autorenseite →</a></p>
       <div class="btn-stack">
         <a href="https://www.amazon.de/dp/3384976134" class="btn-channel" target="_blank" rel="noopener"
            data-analytics-event="checkout_clicked" data-analytics-location="book_section" data-analytics-product="book_amazon_softcover">Softcover bei Amazon →</a>
