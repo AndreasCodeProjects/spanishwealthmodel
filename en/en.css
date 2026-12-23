@@ -29,19 +29,6 @@
 .en-section > h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 400; margin-bottom: 0.5rem; }
 .en-section > p.en-intro { color: var(--stone); font-size: 0.95rem; max-width: 680px; margin-bottom: 1.6rem; }
 
-.en-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-.en-stage {
-  border: 1px solid var(--border); border-radius: var(--r-lg); background: #FDFBF7;
-  padding: 1.6rem 1.5rem 1.4rem; display: flex; flex-direction: column;
-}
-.en-stage-step { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
-.en-stage h3 { font-size: 1.45rem; font-weight: 500; margin: 0.35rem 0 0.5rem; }
-.en-stage p { font-size: 0.88rem; color: #4E443A; line-height: 1.7; margin-bottom: 1rem; }
-.en-stage ul { list-style: none; margin-top: auto; border-top: 1px solid var(--border); padding-top: 0.8rem; }
-.en-stage li { font-size: 0.86rem; padding: 0.3rem 0; }
-.en-stage li a { color: var(--navy); border-bottom: 1px solid var(--border-gold); }
-.en-stage li a:hover { color: var(--gold); border-color: var(--gold); }
-.en-stage li a::before { content: '→ '; color: var(--gold); }
 
 .en-guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .en-guides .blog-card { margin-bottom: 0; }
@@ -64,7 +51,7 @@
 .en-about li { padding: 0.3rem 0; font-size: 0.95rem; }
 
 @media (max-width: 900px) {
-  .en-stages, .en-guides, .en-tools { grid-template-columns: minmax(0, 1fr); }
+  .en-guides, .en-tools { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .en-hero { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-top: 44px; }
