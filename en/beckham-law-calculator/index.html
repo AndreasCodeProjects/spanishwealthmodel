@@ -84,7 +84,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/beckham-law-rechner/style.css?v=20261211-nav" />
+  <link rel="stylesheet" href="/beckham-law-rechner/style.css?v=20261223-netto" />
   <script src="/site-consent.js?v=20261211" defer></script>
   <script src="/nav-menu.js?v=20261014" defer></script>
 </head>
@@ -122,6 +122,32 @@
     <p class="tool-note">
       A simplified planning model for orientation, not a tax calculation and not tax advice. Have your personal situation checked by an <em>asesor fiscal</em>.
     </p>
+
+    <section class="use-cases" aria-labelledby="use-cases-title">
+      <h2 id="use-cases-title">Two questions this calculator answers</h2>
+      <div class="use-case-grid">
+        <div class="use-case">
+          <span class="use-case-step">Question 1</span>
+          <h3>How much do I save with the Beckham Law?</h3>
+          <ol>
+            <li>Enter your <strong>gross salary</strong>.</li>
+            <li>Set <strong>Rented flats to 0</strong>.</li>
+            <li>The result at the top shows how much more you keep with Beckham per year and per month. That is your tax saving from the special regime compared with the normal regime (IRPF).</li>
+          </ol>
+          <button class="use-case-button" type="button" data-use-case-flats="0" data-use-case-target="headlineCard">Try question 1</button>
+        </div>
+        <div class="use-case">
+          <span class="use-case-step">Question 2</span>
+          <h3>What does the end of the Beckham Law cost me, and can rental flats make up for it?</h3>
+          <ol>
+            <li>After six years the special regime ends, or you switch to the normal regime (IRPF) voluntarily. There you pay more tax on your salary.</li>
+            <li>Enter <strong>how many flats</strong> you rent out and how much <strong>rent</strong> they bring in.</li>
+            <li>In the normal regime, depreciation, running costs, interest and the reduction for long-term rentals lower your tax. Under &ldquo;Break-even reached at&rdquo; you see from how many flats this makes up for losing Beckham.</li>
+          </ol>
+          <button class="use-case-button" type="button" data-use-case-flats="2" data-use-case-target="breakevenCard">Try question 2</button>
+        </div>
+      </div>
+    </section>
 
     <main class="app-grid" aria-label="Beckham Law calculator">
       <section class="panel panel-inputs">
@@ -284,13 +310,13 @@
           <p class="results-meta">Updates live with every change.</p>
         </div>
 
-        <section class="headline-card">
+        <section class="headline-card" id="headlineCard">
           <p class="headline-label" id="headlineLabel"></p>
           <p class="headline-value" id="headlineValue"></p>
           <p class="headline-unit" id="headlineUnit"></p>
         </section>
 
-        <section class="breakeven-karte">
+        <section class="breakeven-karte" id="breakevenCard">
           <div class="breakeven-label">Break-even reached at</div>
           <div class="breakeven-wert" id="breakevenValue"></div>
           <p class="breakeven-note" id="breakevenNote"></p>
@@ -305,7 +331,9 @@
             <tr><td>Gross rental income</td><td id="rentBeckham"></td><td id="rentGeneral"></td></tr>
             <tr><td>Income tax</td><td id="taxBeckham"></td><td id="taxGeneral"></td></tr>
             <tr><td>Social security</td><td id="ssBeckham"></td><td id="ssGeneral"></td></tr>
-            <tr class="ist-summe"><td>Net available</td><td id="netBeckham"></td><td id="netGeneral"></td></tr>
+            <tr><td>Flat running costs and interest</td><td id="costBeckham"></td><td id="costGeneral"></td></tr>
+            <tr class="ist-summe"><td>Net available per year</td><td id="netBeckham"></td><td id="netGeneral"></td></tr>
+            <tr class="ist-summe-monat"><td>Net available per month <small>(year ÷ 12)</small></td><td id="netMonthBeckham"></td><td id="netMonthGeneral"></td></tr>
           </tbody>
         </table>
 
@@ -368,7 +396,7 @@
     <div class="footer-copy">spanishwealthmodel.com</div>
   </footer>
 
-  <script src="/beckham-law-rechner/script.js?v=20261211-i18n"></script>
+  <script src="/beckham-law-rechner/script.js?v=20261223-netto"></script>
 </body>
 
 </html>

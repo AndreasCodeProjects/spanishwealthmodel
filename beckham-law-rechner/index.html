@@ -90,7 +90,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261211-nav" />
+  <link rel="stylesheet" href="style.css?v=20261223-netto" />
   <script src="../site-consent.js?v=20261102" defer></script>
   <script src="../nav-menu.js?v=20261014" defer></script>
 </head>
@@ -133,6 +133,32 @@
       Vereinfachtes Planungsmodell zur Orientierung, keine Steuerberechnung und keine
       Steuerberatung. Deine persönliche Lage gehört von einem <em>asesor fiscal</em> geprüft.
     </p>
+
+    <section class="use-cases" aria-labelledby="use-cases-title">
+      <h2 id="use-cases-title">Zwei Fragen, die der Rechner beantwortet</h2>
+      <div class="use-case-grid">
+        <div class="use-case">
+          <span class="use-case-step">Frage 1</span>
+          <h3>Wie viel spare ich mit der Beckham Law?</h3>
+          <ol>
+            <li>Trag dein <strong>Bruttogehalt</strong> ein.</li>
+            <li>Setz <strong>Vermietete Wohnungen auf 0</strong>.</li>
+            <li>Lies oben im Ergebnis ab, was dir mit Beckham pro Jahr und Monat mehr bleibt. Das ist deine Steuerersparnis durch das Sonderregime, im Vergleich zum normalen Regime (IRPF).</li>
+          </ol>
+          <button class="use-case-button" type="button" data-use-case-flats="0" data-use-case-target="headlineCard">Frage 1 ausprobieren</button>
+        </div>
+        <div class="use-case">
+          <span class="use-case-step">Frage 2</span>
+          <h3>Was kostet mich das Ende der Beckham Law, und gleichen Mietwohnungen das aus?</h3>
+          <ol>
+            <li>Nach sechs Jahren endet das Sonderregime, oder du wechselst freiwillig ins normale Regime (IRPF). Dort zahlst du auf dein Gehalt mehr Steuer.</li>
+            <li>Trag ein, <strong>wie viele Wohnungen</strong> du vermietest und wie viel <strong>Miete</strong> sie bringen.</li>
+            <li>Im normalen Regime senken Abschreibung, Kosten, Zinsen und der Abschlag für Langzeitvermietung die Steuer. Unter „Ausgleich erreicht bei“ siehst du, ab wie vielen Wohnungen das den Wegfall von Beckham ausgleicht.</li>
+          </ol>
+          <button class="use-case-button" type="button" data-use-case-flats="2" data-use-case-target="breakevenCard">Frage 2 ausprobieren</button>
+        </div>
+      </div>
+    </section>
 
     <main class="app-grid" aria-label="Beckham-Rechner">
       <section class="panel panel-inputs">
@@ -302,13 +328,13 @@
           <p class="results-meta">Aktualisiert sich live bei jeder Änderung.</p>
         </div>
 
-        <section class="headline-card">
+        <section class="headline-card" id="headlineCard">
           <p class="headline-label" id="headlineLabel"></p>
           <p class="headline-value" id="headlineValue"></p>
           <p class="headline-unit" id="headlineUnit"></p>
         </section>
 
-        <section class="breakeven-karte">
+        <section class="breakeven-karte" id="breakevenCard">
           <div class="breakeven-label">Ausgleich erreicht bei</div>
           <div class="breakeven-wert" id="breakevenValue"></div>
           <p class="breakeven-note" id="breakevenNote"></p>
@@ -323,7 +349,9 @@
             <tr><td>Bruttomieteinnahmen</td><td id="rentBeckham"></td><td id="rentGeneral"></td></tr>
             <tr><td>Einkommensteuer</td><td id="taxBeckham"></td><td id="taxGeneral"></td></tr>
             <tr><td>Sozialversicherung</td><td id="ssBeckham"></td><td id="ssGeneral"></td></tr>
-            <tr class="ist-summe"><td>Verfügbares Netto</td><td id="netBeckham"></td><td id="netGeneral"></td></tr>
+            <tr><td>Kosten und Zinsen der Wohnungen</td><td id="costBeckham"></td><td id="costGeneral"></td></tr>
+            <tr class="ist-summe"><td>Verfügbares Netto pro Jahr</td><td id="netBeckham"></td><td id="netGeneral"></td></tr>
+            <tr class="ist-summe-monat"><td>Verfügbares Netto pro Monat <small>(Jahr ÷ 12)</small></td><td id="netMonthBeckham"></td><td id="netMonthGeneral"></td></tr>
           </tbody>
         </table>
 
@@ -402,7 +430,7 @@
     <div class="footer-copy">spanishwealthmodel.com</div>
   </footer>
 
-  <script src="script.js?v=20261211-i18n"></script>
+  <script src="script.js?v=20261223-netto"></script>
 </body>
 
 </html>

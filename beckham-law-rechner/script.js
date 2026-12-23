@@ -128,7 +128,7 @@ const AUSGABE_IDS = [
   'taxBeckham', 'taxGeneral', 'netBeckham', 'netGeneral', 'resultDepreciation',
   'depreciationBasis',
   'grossBeckham', 'grossGeneral', 'rentBeckham', 'rentGeneral',
-  'ssBeckham', 'ssGeneral', 'diffYear', 'diffMonth', 'verlaufBody',
+  'ssBeckham', 'ssGeneral', 'costBeckham', 'costGeneral', 'netMonthBeckham', 'netMonthGeneral', 'diffYear', 'diffMonth', 'verlaufBody',
 ];
 AUSGABE_IDS.forEach((k) => { elements[k] = document.getElementById(k); });
 
@@ -241,14 +241,18 @@ function szenarien(anzahl) {
   const steuerA = steuerAllgemein(arbeit + anzahl * mieteNachAbschlag());
 
   // Netto: Brutto minus Steuer minus Sozialversicherung (faellt in beiden Faellen an)
+  // minus laufende Kosten und Zinsen der Wohnungen (echter Geldabfluss, in beiden
+  // Regimen gleich). Die Abschreibung ist kein Geldabfluss und bleibt draussen.
   const brutto = state.grossSalary + mieteBrutto;
+  const kosten = anzahl * (state.costsPerFlat + state.interestPerFlat);
   return {
     mieteBrutto,
     sv,
+    kosten,
     steuerB,
     steuerA,
-    nettoB: brutto - steuerB - sv,
-    nettoA: brutto - steuerA - sv,
+    nettoB: brutto - steuerB - sv - kosten,
+    nettoA: brutto - steuerA - sv - kosten,
   };
 }
 
@@ -339,8 +343,12 @@ function recalculate() {
   setText('taxGeneral', euro(jetzt.steuerA));
   setText('ssBeckham', euro(jetzt.sv));
   setText('ssGeneral', euro(jetzt.sv));
+  setText('costBeckham', jetzt.kosten ? euro(-jetzt.kosten) : euro(0));
+  setText('costGeneral', jetzt.kosten ? euro(-jetzt.kosten) : euro(0));
   setText('netBeckham', euro(jetzt.nettoB));
   setText('netGeneral', euro(jetzt.nettoA));
+  setText('netMonthBeckham', euro(jetzt.nettoB / 12));
+  setText('netMonthGeneral', euro(jetzt.nettoA / 12));
   setText('diffYear', `${differenz >= 0 ? '+' : ''}${euro(differenz)}${TEXT.jahr}`);
   setText('diffMonth', `${differenz >= 0 ? '+' : ''}${euro(differenz / 12)}${TEXT.monat}`);
 
@@ -439,3 +447,15 @@ function attachEvents() {
 fillInputs();
 attachEvents();
 recalculate();
+
+// Anwendungsfaelle oben auf der Seite: setzen die Zahl der Wohnungen und
+// springen zum passenden Ergebnis. Nur auf Seiten, die die Buttons haben.
+document.querySelectorAll('[data-use-case-flats]').forEach((button) => {
+  button.addEventListener('click', () => {
+    if (!elements.flatCount) return;
+    elements.flatCount.value = button.dataset.useCaseFlats;
+    recalculate();
+    const ziel = document.getElementById(button.dataset.useCaseTarget);
+    if (ziel) ziel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
