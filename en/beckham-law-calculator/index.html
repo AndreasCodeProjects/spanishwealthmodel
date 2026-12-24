@@ -292,10 +292,15 @@
                   <input id="flatRateExpenses" type="number" min="0" step="100" />
                   <small><em>Gastos de difícil justificación.</em></small>
                 </label>
-                <label class="field field-wide">
-                  <span>Mínimo personal y familiar (€)</span>
+                <label class="field">
+                  <span>Mínimo personal, state (€)</span>
                   <input id="personalAllowance" type="number" min="0" step="100" />
-                  <small>Personal allowance, works as a deduction from the tax due. Rises with age and children.</small>
+                  <small>Personal allowance for the state part, works as a deduction from the tax due. Rises with age and children.</small>
+                </label>
+                <label class="field">
+                  <span>Mínimo personal, Valencia (€)</span>
+                  <input id="personalAllowanceAuto" type="number" min="0" step="100" />
+                  <small>Personal allowance for the regional part. The Comunitat Valenciana sets it higher than the state.</small>
                 </label>
               </div>
             </section>
@@ -397,7 +402,7 @@
     <div class="footer-copy">spanishwealthmodel.com</div>
   </footer>
 
-  <script src="/beckham-law-rechner/script.js?v=20261223-netto"></script>
+  <script src="/beckham-law-rechner/script.js?v=20261224-minimo"></script>
 </body>
 
 </html>
