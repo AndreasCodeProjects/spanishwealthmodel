@@ -4,8 +4,8 @@
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: center;
   padding: 70px 0 2.6rem; border-bottom: 1px solid var(--border);
 }
-.en-hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 400; margin: 0.6rem 0 1.1rem; }
-.en-hero h1 em { font-style: italic; color: var(--gold); }
+.en-hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 500; margin: 0.6rem 0 1.1rem; }
+.en-hero h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
 .en-lead { font-size: 1.05rem; color: #4E443A; line-height: 1.8; max-width: 640px; }
 .en-lead + .en-lead { margin-top: 0.9rem; }
 .en-lead a { color: var(--gold); border-bottom: 1px solid var(--border-gold); }
