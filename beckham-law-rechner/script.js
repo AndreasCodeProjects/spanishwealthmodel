@@ -103,7 +103,8 @@ const defaults = {
   ssRate: 6.5,
   ssCeiling: 61214,
   flatRateExpenses: 2000,
-  personalAllowance: 5550,
+  personalAllowance: 5550,          // mínimo personal, staatlicher Teil
+  personalAllowanceAuto: 6105,      // mínimo personal, Comunitat Valenciana (autonomer Teil)
 };
 
 const state = { ...defaults };
@@ -115,6 +116,7 @@ const INPUT_KEYS = [
   'rentReduction', 'ssRate', 'ssCeiling',
   'flatRateExpenses',
   'personalAllowance',
+  'personalAllowanceAuto',
 ];
 
 const elements = { buildingToggles: document.querySelectorAll('[data-building-mode]') };
@@ -177,7 +179,7 @@ function tarif(basis, skala) {
 function steuerAllgemein(basis) {
   const auto = SKALEN.autonomica[state.region] || SKALEN.autonomica.valencia;
   const estatal = tarif(basis, SKALEN.estatal) - tarif(state.personalAllowance, SKALEN.estatal);
-  const autonomica = tarif(basis, auto) - tarif(state.personalAllowance, auto);
+  const autonomica = tarif(basis, auto) - tarif(state.personalAllowanceAuto, auto);
   return Math.max(estatal, 0) + Math.max(autonomica, 0);
 }
 
@@ -325,6 +327,9 @@ function recalculate() {
   );
   state.personalAllowance = clamp(
     readNumber(elements.personalAllowance, defaults.personalAllowance), 0,
+  );
+  state.personalAllowanceAuto = clamp(
+    readNumber(elements.personalAllowanceAuto, defaults.personalAllowanceAuto), 0,
   );
   if (elements.region) state.region = elements.region.value || 'valencia';
 

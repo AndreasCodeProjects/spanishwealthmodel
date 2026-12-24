@@ -309,10 +309,15 @@
                   <input id="flatRateExpenses" type="number" min="0" step="100" />
                   <small><em>Gastos de difícil justificación.</em></small>
                 </label>
-                <label class="field field-wide">
-                  <span>Mínimo personal y familiar (€)</span>
+                <label class="field">
+                  <span>Mínimo personal, staatlich (€)</span>
                   <input id="personalAllowance" type="number" min="0" step="100" />
-                  <small>Grundfreibetrag, wirkt als Abzug von der Steuerschuld. Erhöht sich mit Alter und Kindern.</small>
+                  <small>Grundfreibetrag für den staatlichen Teil, wirkt als Abzug von der Steuerschuld. Erhöht sich mit Alter und Kindern.</small>
+                </label>
+                <label class="field">
+                  <span>Mínimo personal, Valencia (€)</span>
+                  <input id="personalAllowanceAuto" type="number" min="0" step="100" />
+                  <small>Grundfreibetrag für den regionalen Teil. Die Comunitat Valenciana setzt ihn höher an als der Staat.</small>
                 </label>
               </div>
             </section>
@@ -430,7 +435,7 @@
     <div class="footer-copy">spanishwealthmodel.com</div>
   </footer>
 
-  <script src="script.js?v=20261223-netto"></script>
+  <script src="script.js?v=20261224-minimo"></script>
 </body>
 
 </html>
