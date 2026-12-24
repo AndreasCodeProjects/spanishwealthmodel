@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rechner für Spanien: Cashflow und Beckham-Law | Das Spanische Vermögensmodell</title>
-<meta name="description" content="Zwei kostenlose Rechner für das spanische Vermögensmodell: Trägt sich eine Mietwohnung in Spanien? Und was kostet das Ende der Beckham Law?">
+<title>Rechner für Spanien: Gehalt, Cashflow und Beckham-Law | Das Spanische Vermögensmodell</title>
+<meta name="description" content="Drei kostenlose Rechner für das spanische Vermögensmodell: Was bleibt vom Gehalt in Spanien? Trägt sich eine Mietwohnung? Und was kostet das Ende der Beckham Law?">
 <meta name="author" content="Andreas Steinhausen">
 <!-- Navigationsknoten fuer Besucher, keine eigene Suchintention.
      Bewusst nicht indexiert, damit sie nicht mit /cashflow-rechner/
@@ -13,16 +13,16 @@
 <meta name="theme-color" content="#142639">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Das Spanische Vermögensmodell">
-<meta property="og:title" content="Rechner für Spanien: Cashflow und Beckham-Law">
-<meta property="og:description" content="Zwei kostenlose Rechner: Trägt sich eine Mietwohnung in Spanien? Und was kostet das Ende der Beckham Law?">
+<meta property="og:title" content="Rechner für Spanien: Gehalt, Cashflow und Beckham-Law">
+<meta property="og:description" content="Drei kostenlose Rechner: Was bleibt vom Gehalt in Spanien? Trägt sich eine Mietwohnung? Und was kostet das Ende der Beckham Law?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spanishwealthmodel.com/rechner/">
 <meta property="og:image" content="https://spanishwealthmodel.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rechner für Spanien: Cashflow und Beckham-Law">
-<meta name="twitter:description" content="Zwei kostenlose Rechner: Trägt sich eine Mietwohnung in Spanien? Und was kostet das Ende der Beckham Law?">
+<meta name="twitter:title" content="Rechner für Spanien: Gehalt, Cashflow und Beckham-Law">
+<meta name="twitter:description" content="Drei kostenlose Rechner: Was bleibt vom Gehalt in Spanien? Trägt sich eine Mietwohnung? Und was kostet das Ende der Beckham Law?">
 <meta name="twitter:image" content="https://spanishwealthmodel.com/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <!-- blog.css ist das gemeinsame Stylesheet fuer alle Textseiten (Nav, Karten, Footer).
      Der Dateiname ist historisch; eine Umbenennung lohnt erst beim Zusammenlegen der CSS. -->
-<link rel="stylesheet" href="/blog/blog.css?v=20261211-nav">
+<link rel="stylesheet" href="/blog/blog.css?v=20261224-etappen">
 <script src="/site-consent.js?v=20261102" defer></script>
 <script src="/nav-menu.js?v=20261014" defer></script>
 <script type="application/ld+json">
@@ -44,7 +44,7 @@
       "@type": "CollectionPage",
       "@id": "https://spanishwealthmodel.com/rechner/#page",
       "name": "Rechner für Spanien",
-      "description": "Kostenlose Rechner zu Mietrendite und Besteuerung in Spanien.",
+      "description": "Kostenlose Rechner zu Nettogehalt, Mietrendite und Besteuerung in Spanien.",
       "inLanguage": "de",
       "url": "https://spanishwealthmodel.com/rechner/",
       "author": { "@id": "https://spanishwealthmodel.com/#author" },
@@ -82,22 +82,6 @@
   ]
 }
 </script>
-<style>
-  .tool-cue {
-    display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.1rem;
-    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold);
-  }
-  .tool-cue::after { content: "\2192"; transition: transform 0.2s; }
-  .blog-card:hover .tool-cue::after { transform: translateX(3px); }
-  .tool-facts { list-style: none; margin: 1rem 0 0; padding: 0; }
-  .tool-facts li {
-    position: relative; padding-left: 1.1rem; font-size: 0.86rem;
-    color: #4E443A; line-height: 1.7;
-  }
-  .tool-facts li::before {
-    content: "\00B7"; position: absolute; left: 0.2rem; color: var(--gold); font-weight: 500;
-  }
-</style>
 </head>
 <body>
 
@@ -122,49 +106,40 @@
     <p class="art-eyebrow">Rechner</p>
     <h1>Zahlen statt Bauchgefühl.</h1>
     <div class="art-meta">
-      <span>Zwei Werkzeuge aus dem Buch, kostenlos und ohne Anmeldung. Deine Eingaben bleiben im Browser — sie werden nicht übertragen und nicht gespeichert.</span>
+      <span>Drei Werkzeuge aus dem Buch, kostenlos und ohne Anmeldung. Deine Eingaben bleiben im Browser — sie werden nicht übertragen und nicht gespeichert.</span>
     </div>
   </header>
 
-  <div class="blog-list">
-    <a class="blog-card" href="/cashflow-rechner/">
-      <div class="blog-card-meta">Objekte prüfen</div>
-      <h2>Cashflow-Rechner</h2>
-      <p><strong>Trägt sich diese Wohnung?</strong> Du gibst Kaufpreis, Miete und Finanzierungsanteil ein und siehst in Sekunden, ob ein Angebot in die engere Auswahl gehört — mit der Eigenkapitalrendite als Vergleich zu einem ETF.</p>
-      <ul class="tool-facts">
-        <li>Drei Eingaben, alle weiteren Annahmen sind voreingestellt und änderbar</li>
-        <li>Monatlicher Cashflow, Eigenkapitalrendite, Bruttomietrendite</li>
-        <li>Zinsstress-Test: was zwei Prozentpunkte mehr bedeuten</li>
-      </ul>
-      <span class="tool-cue">Rechner öffnen</span>
+  <div class="tool-grid">
+    <a class="tool-tile is-tone-1" href="/brutto-netto-rechner-spanien/">
+      <svg class="blog-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z"/><path d="M18 14h12M18 20h12M18 26h6"/><path d="M27 31h3"/></svg>
+      <span class="tool-tile-step">1 · Gehalt planen</span>
+      <h2>Was bleibt vom Gehalt?</h2>
+      <div class="tool-tile-name">Brutto-Netto-Rechner</div>
+      <p class="tool-tile-text">Bruttojahresgehalt eingeben, Netto pro Monat sehen. Mit Steuer, Sozialversicherung und dem Vergleich zur Beckham Law.</p>
+      <ul class="tool-chips"><li>Netto pro Monat</li><li>12 oder 14 Zahlungen</li><li>Beckham-Vergleich</li></ul>
+      <span class="tool-btn">Rechner öffnen</span>
     </a>
-
-    <a class="blog-card" href="/beckham-law-rechner/">
-      <div class="blog-card-meta">Steuern planen</div>
-      <h2>Beckham-Law-Rechner</h2>
-      <p><strong>Was kostet das Ende des Sonderregimes?</strong> Nach sechs Jahren fällt die Pauschale von 24&nbsp;% weg. Der Rechner zeigt die Differenz in Euro — und mit wie vielen vermieteten Wohnungen du sie ausgleichst.</p>
-      <ul class="tool-facts">
-        <li>Offizielle Tarife: Art. 93 LIRPF gegen die staatliche und die autonome Skala</li>
-        <li>Abschreibung nach Art. 23.1.b) LIRPF, auf drei Wegen ermittelbar</li>
-        <li>Break-even: die Zahl der Wohnungen, ab der sich der Wechsel trägt</li>
-      </ul>
-      <span class="tool-cue">Rechner öffnen</span>
+    <a class="tool-tile is-tone-2" href="/cashflow-rechner/">
+      <svg class="blog-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24 22 11l16 13"/><path d="M10 21v17h24V21"/><path d="M28 9h10v10"/><path d="m38 9-9 9"/><path d="M18 38v-8h8v8"/></svg>
+      <span class="tool-tile-step">2 · Wohnung prüfen</span>
+      <h2>Trägt sich die Wohnung?</h2>
+      <div class="tool-tile-name">Cashflow-Rechner</div>
+      <p class="tool-tile-text">Kaufpreis, Miete und Finanzierung eingeben. In Sekunden siehst du, ob ein Angebot in die engere Wahl gehört.</p>
+      <ul class="tool-chips"><li>Monatlicher Cashflow</li><li>Eigenkapitalrendite</li><li>Zinsstress-Test</li></ul>
+      <span class="tool-btn">Rechner öffnen</span>
     </a>
-
-    <a class="blog-card" href="/brutto-netto-rechner-spanien/">
-      <div class="blog-card-meta">Gehalt planen</div>
-      <h2>Brutto-Netto-Rechner</h2>
-      <p><strong>Was bleibt vom Gehalt in Spanien?</strong> Du gibst dein Bruttojahresgehalt ein und siehst dein Netto pro Monat, bei 12 oder 14 Zahlungen, mit Einkommensteuer, Sozialversicherung und dem Vergleich zur Beckham Law.</p>
-      <ul class="tool-facts">
-        <li>Steuertabellen 2026: staatlich und Comunitat Valenciana</li>
-        <li>Kinder, Alter und Grenzsteuersatz berücksichtigt</li>
-        <li>Direkter Vergleich mit der Pauschale von 24&nbsp;%</li>
-      </ul>
-      <span class="tool-cue">Rechner öffnen</span>
+    <a class="tool-tile is-tone-3" href="/beckham-law-rechner/">
+      <svg class="blog-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v33M15 40h18M10 13h28"/><path d="m10 13-5 12h10zM38 13l-5 12h10z"/><path d="M5 25a5 3 0 0 0 10 0M33 25a5 3 0 0 0 10 0"/></svg>
+      <span class="tool-tile-step">3 · Nach der Beckham Law</span>
+      <h2>Was kostet das Ende der Beckham Law?</h2>
+      <div class="tool-tile-name">Beckham-Law-Rechner</div>
+      <p class="tool-tile-text">Nach sechs Jahren fällt die Pauschale von 24&nbsp;% weg. Der Rechner zeigt die Differenz und wie viele Wohnungen sie ausgleichen.</p>
+      <ul class="tool-chips"><li>Differenz in Euro</li><li>Abschreibung</li><li>Break-even</li></ul>
+      <span class="tool-btn">Rechner öffnen</span>
     </a>
-
-    <p class="blog-empty">Weitere Rechner sind in Arbeit — als Nächstes ein Vergleich spanischer Hypothekenangebote.</p>
   </div>
+  <p class="blog-empty">Weitere Rechner sind in Arbeit — als Nächstes ein Vergleich spanischer Hypothekenangebote.</p>
 </main>
 
 <div class="notice-bar">
