@@ -1,0 +1,97 @@
+/* Ergaenzungen fuer den Brutto-Netto-Rechner, Basis ist /beckham-law-rechner/style.css */
+
+.bn-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem; }
+.bn-chips button {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+.bn-chips button:hover { border-color: var(--gold); background: var(--gold-pale); }
+
+.bn-table td:last-child { text-align: right; white-space: nowrap; }
+
+.bn-rates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin: 1rem 0 0.4rem;
+}
+.bn-rates div {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 0.6rem 0.75rem;
+}
+.bn-rates span { display: block; font-size: 0.74rem; color: var(--stone); line-height: 1.35; }
+.bn-rates strong { font-size: 1.25rem; color: var(--navy); font-weight: 500; }
+@media (max-width: 560px) { .bn-rates { grid-template-columns: 1fr; } }
+
+.bn-beckham { margin-top: 1rem; }
+.bn-beckham p { margin: 0.35rem 0; color: #EEE8DC; line-height: 1.65; }
+.bn-beckham .contact-kicker { color: var(--gold-light); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.bn-beckham strong, .bn-beckham span { color: #fff; font-weight: 500; }
+.bn-beckham a { color: var(--gold-light); border-bottom: 1px solid rgba(212,170,85,0.5); }
+.bn-beckham a:hover { color: #fff; }
+
+.bn-text h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin: 1.6rem 0 0.6rem;
+}
+.bn-text h2:first-child { margin-top: 0; }
+.bn-text h3 { font-size: 1rem; font-weight: 500; color: var(--navy); margin: 1.1rem 0 0.3rem; }
+.bn-text p, .bn-text li { color: var(--text-body); font-size: 0.95rem; }
+.bn-steps { padding-left: 1.2rem; }
+.bn-steps li + li { margin-top: 0.5rem; }
+.bn-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.bn-tables td:last-child { text-align: right; }
+@media (max-width: 640px) { .bn-tables { grid-template-columns: 1fr; } }
+
+.contact-block.bn-book {
+  background: var(--navy);
+  border: 0;
+  border-radius: var(--r-lg);
+  padding: 2rem 1.5rem;
+  margin-top: 2rem;
+}
+.contact-block.bn-book::before { display: none; }
+.contact-block.bn-book .contact-kicker {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.6rem;
+  color: var(--cream);
+}
+.contact-block.bn-book p { color: rgba(248, 243, 236, 0.85); max-width: 40rem; margin-left: auto; margin-right: auto; }
+.contact-block.bn-book .bn-book-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.65rem 1.6rem;
+  background: var(--gold);
+  color: var(--navy);
+  border: 0;
+  border-radius: var(--r);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.contact-block.bn-book .bn-book-btn:hover { background: var(--gold-light); }
+
+.bn-simple { max-width: 26rem; }
+.bn-simple td:last-child, .bn-combo td:not(:first-child) { text-align: right; }
+.bn-details { margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--r); padding: 0.7rem 1rem; background: #fff; }
+.bn-details summary { cursor: pointer; color: var(--navy); font-weight: 500; }
+.bn-details[open] summary { margin-bottom: 0.6rem; }
+.bn-combo { font-size: 0.88rem; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Fliesstext ohne den haengenden Einzug der Quellen-Notizen */
+.cost-notes.bn-text p { padding-left: 0; text-indent: 0; margin-top: 0.6rem; }
